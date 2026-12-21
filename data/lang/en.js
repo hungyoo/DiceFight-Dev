@@ -34,8 +34,8 @@ const CHAR_EN={
  m_ghost:['Mirror Ghost','Monster','Mirror','Often copies the fist you played last round'],
  m_guard:['Faceless Guard','Elite','Iron Guard','Has "Iron Wall" (Block +3); plays only ✊ below half HP'],
  m_cloud:['Dark Cloud','Monster','Steadfast','Plays ✊ 90% of the time'],
- m_shade:['Shade','Monster','Split / Merge','Alternates every round: ✌️ when split, ✊ when merged (follows the pattern about 80% of the time)'],
- m_lord:['Dark Lord','Boss','Layered Body','Total Block +3 when blocking; below 2/3 HP, plays the fist that beats your last one'],
+ m_shade:['Shade','Monster','Shifting','Alternates every round: ✌️ when split, ✊ when merged (follows the pattern about 80% of the time)'],
+ m_lord:['Dark Lord','Boss','Layers','Total Block +3 when blocking; below 2/3 HP, plays the fist that beats your last one'],
  m_boss:['Broken Self','Boss','Collapse','Uses your Other Self\'s trait; below half HP it reads your hand']};
 Object.entries(CHAR_EN).forEach(([id,[n,c,t,d]])=>{const o=CHAR[id];if(o){o.name=n;o.cls=c;o.trait=t;o.desc=d;}});
 const OBS_EN={m_cloud:'Mostly plays ✊ (about 80%), sometimes random.',m_shade:'Alternates every round: ✌️ when split, ✊ when merged (about 80%).',m_lord:'Random above 2/3 HP; below 2/3 HP, plays the fist that beats your last one.'};
@@ -101,7 +101,7 @@ const STORY_EN={
  P49:'For now, let\'s just get out of here. We\'ll figure out the rest later.',
  P50:'End of the Prologue: "Realm of the Rift".'};
 STORY.prologue.forEach(r=>{if(STORY_EN[r[0]])r[6]=STORY_EN[r[0]];});
-Object.assign(STORY_TIPS,{m_cloud:'It seems to love throwing ✊… play ✋ to beat it!',m_shade:'It keeps splitting and merging. Watch the pattern each round.',m_lord:'Its layered body is tough. Once it\'s hurt, watch out: it starts targeting you.'});
+Object.assign(STORY_TIPS,{m_cloud:'It seems to love throwing ✊… play ✋ to beat it!',m_shade:'It keeps splitting and merging. Watch the pattern each round.',m_lord:'Its layers make it tough. Once it\'s hurt, watch out: it starts targeting you.'});
 }
 /* ---------- 介面文字（整句對照） ---------- */
 if(typeof I18N!=='undefined'){
@@ -113,7 +113,7 @@ I18N.en.text={
  '音樂開關':'Music','靜音':'Mute',
  /* 主畫面 */
  '序章 裂隙之境':'Prologue: Realm of the Rift','平凡的傍晚，你墜入了黑暗虛無…':'An ordinary evening. You fall into a dark void…',
- '其他關卡':'More Stages','出發!':'Go!','繼續!':'Continue!','卡牌資料':'Cards','規則':'Rules','更新紀錄':'Update Notes',
+ '其他關卡':'Stages','出發!':'Go!','繼續!':'Continue!','卡牌資料':'Cards','規則':'Rules','更新紀錄':'Update Notes',
  '其他關卡即將開放':'More stages coming soon','從頭開始序章':'Restart the Prologue','✓ 已通關':'✓ Cleared',
  '異我・赤羽':'Other Self: Red Wing','要跟我並肩作戰嗎？':'Will you fight by my side?',
  '目前版本':'Current',

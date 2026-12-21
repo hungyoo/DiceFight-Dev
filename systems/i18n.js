@@ -33,3 +33,16 @@ function i18nStart(){if(LANG==='zh')return;
     else if(m.type==='attributes')i18nNode(m.target);
     else m.addedNodes.forEach(i18nNode);}})
   .observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:I18N_ATTRS});}
+/* 文字自動縮小：標籤、按鈕的字超出框時，縮小字級到剛好一行（中英文都適用）
+   [選擇器, 量寬度用的框（self=自己、parent=上一層）, 可用寬度比例] */
+const FIT_RULES=[['.sktrait','self',.86],['.vstag>b','parent',.8],['.hub .hbtn span','parent',.72],['.hub .hgo span','parent',.7],
+  ['.hub .hchap h2','parent',.8],['.hub .hchap p','parent',.8],['.skact span','self',.92]];
+function fitOne(el,box,k){el.style.fontSize='';el.style.whiteSpace='nowrap';
+  const r=document.createRange();r.selectNodeContents(el);
+  for(let n=0;n<6;n++){const w=r.getBoundingClientRect().width,max=box.getBoundingClientRect().width*k;
+    if(!w||!max||w<=max)return;
+    const fs=parseFloat(getComputedStyle(el).fontSize);el.style.fontSize=Math.max(8,Math.floor(fs*max/w*10-1)/10)+'px';}}
+function fitAll(){for(const [sel,b,k] of FIT_RULES)document.querySelectorAll(sel).forEach(el=>{if(el.getClientRects().length)fitOne(el,b==='parent'?el.parentElement:el,k);});}
+let fitQ=0;function fitSoon(){if(fitQ)return;fitQ=requestAnimationFrame(()=>{fitQ=0;fitAll();});}
+function fitStart(){fitSoon();new MutationObserver(fitSoon).observe(document.body,{subtree:true,childList:true,characterData:true});
+  addEventListener('resize',fitSoon);document.fonts&&document.fonts.ready.then(fitSoon);}

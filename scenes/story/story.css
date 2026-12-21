@@ -187,6 +187,5 @@
 .stmbox .hlang button{flex:1;text-align:center}
 .stmbox .hlang button.on{background:#6b3fa0;border-color:#fff}
 /* 英文版：字比較長，主畫面章節標題縮小 */
-html[lang=en] .hub .hchap h2{font-size:19px;letter-spacing:.02em}
-html[lang=en] .hub .hchap p{font-size:12px}
-html[lang=en] .hub .hbtn span{font-size:16px;letter-spacing:.03em;white-space:nowrap}
+html[lang=en] .hub .hchap h2{letter-spacing:.02em}html[lang=en] .hub .hchap h2 small{font-size:.62em;font-weight:700;margin-left:.4em;color:#e9d6ff}
+html[lang=en] .hub .hbtn span{letter-spacing:.03em}

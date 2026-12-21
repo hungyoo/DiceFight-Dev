@@ -15,7 +15,7 @@ function renderHub(){
     <button class="ver" data-act="go" data-to="log" title="更新紀錄" style="${VQ(36,1372,300,52)}">v${VERSION}</button>
     <img class="hframe" src="${H}Hub_ChapterFrame.webp" alt="" style="${VQ(1353,177,1185,660)}">
     <div class="hchap" style="${VQ(1353,177,1185,660)}"><div class="hpic"></div>
-      <h2 style="${VQ(157,75,900,110)}">序章 裂隙之境</h2>
+      <h2 style="${VQ(157,75,900,110)}">${TL('序章 裂隙之境','Prologue <small>Realm of the Rift</small>')}</h2>
       <p style="${VQ(162,200,900,60)}">平凡的傍晚，你墜入了黑暗虛無…</p>${prog?`<p class="prog" style="${VQ(162,262,900,50)}">${prog}</p>`:''}</div>
     <button class="hbtn" data-act="hubSoon" style="${VQ(1452,683,385,131)}"><img src="${H}Hub_Btn_Levels.webp" alt=""><span>其他關卡</span></button>
     <button class="hgo" data-act="${going?'stCont':'stNew'}" style="${VQ(2045,638,397,193)}"><span>${going?'繼續!':'出發!'}</span></button>
