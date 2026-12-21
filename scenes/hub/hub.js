@@ -7,6 +7,7 @@ function renderHub(){
   const menu=hubUI.menu?`<div class="stmenu" data-act="hubMenu"><div class="stmbox" data-act="hubNop"><h3>設定</h3>
     <button data-act="hubMute">${MUSIC.muted?'🔇 音樂與音效：關（點一下開啟）':'🔊 音樂與音效：開（點一下關閉）'}</button>
     ${going?'<button data-act="stNew">從頭開始序章</button>':''}
+    <div class="hlang"><span>🌐</span><button data-act="hubLang" data-lang="zh" class="${LANG==='zh'?'on':''}">中文</button><button data-act="hubLang" data-lang="en" class="${LANG==='en'?'on':''}">English</button></div>
     <button data-act="go" data-to="log">更新紀錄</button><button data-act="hubMenu">關閉</button></div></div>`:'';
   $('#hubStage').innerHTML=`<div class="hub">${bgHTML('日常街道（傍晚）')}
     <img class="hubhero" src="art/Character/RedWind/RedWind_Fight.webp" alt="異我・赤羽" style="${VQ(-192,208,1918,2099)}">
@@ -23,15 +24,16 @@ function renderHub(){
     ${hubUI.soon?`<div class="hsoon" role="status">其他關卡即將開放</div>`:''}${menu}</div>`;
 }
 /* 主畫面按鈕：設定選單、音樂開關、「其他關卡」提示 */
-function hubAct(a){
+function hubAct(a,d){
   if(a==='hubMenu'){hubUI.menu=!hubUI.menu;renderHub();return true;}
   if(a==='hubNop')return true;
+  if(a==='hubLang'){const l=d&&d.lang;if(l&&l!==LANG)setLang(l);return true;}
   if(a==='hubMute'){MUSIC.toggle();renderHub();return true;}
   if(a==='hubSoon'){hubUI.soon=true;renderHub();clearTimeout(hubAct.t);hubAct.t=setTimeout(()=>{hubUI.soon=false;if($('#hubStage .hsoon'))renderHub();},1800);return true;}
   return false;}
 
 /* 頁面內容（開遊戲時填入） */
-$('#traitRules').innerHTML=CHARS.map(c=>`<li><b>${esc(c.name)}</b>（${c.cls}）「${esc(c.trait)}」：${esc(c.desc)}</li>`).join('');
+$('#traitRules').innerHTML=CHARS.map(c=>TL(`<li><b>${esc(c.name)}</b>（${c.cls}）「${esc(c.trait)}」：${esc(c.desc)}</li>`,`<li><b>${esc(c.name)}</b> (${c.cls}) <i>${esc(c.trait)}</i>: ${esc(c.desc)}</li>`)).join('');
 $('#verTag').textContent=`DICE FIGHT v${VERSION}`;
 $('#verBtn').textContent=`v${VERSION}・更新紀錄`;
 $('#clog').innerHTML=CHANGELOG.map(c=>`<article><h3>v${c.v}${c.v===VERSION?'<span class="now">目前版本</span>':''}<small>${c.date}・${c.prd}</small></h3><ul>${c.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></article>`).join('');

@@ -32,7 +32,7 @@ document.addEventListener('click',e=>{
   else if(a==='quit'&&G&&G.story){G=null;auto=false;renderOverlay();show('hub');}
   else if(a==='quit'){G=null;auto=false;renderOverlay();show('home');}
   else if(a==='muteToggle'){MUSIC.toggle();document.querySelectorAll('.fmute').forEach(x=>{x.textContent=MUSIC.muted?'🔇':'🔊';x.setAttribute('aria-pressed',MUSIC.muted);x.title=x.ariaLabel=MUSIC.muted?'開啟音樂':'關閉音樂';});if(F&&F.panel==='menu')renderFight();}
-  else if(a.startsWith('hub')&&hubAct(a)){}
+  else if(a.startsWith('hub')&&hubAct(a,d)){}
   else if(a.startsWith('st')&&storyAct(a,d,b)){}
   else if(a.startsWith('fx')&&fightAct(a,d)){}
   else if(!G)return;
@@ -48,3 +48,4 @@ document.addEventListener('click',e=>{
   else if(a==='devClear'){DICE.queue=[];$('#devInput').value='';renderBattle();}
 });
 show('hub');
+i18nStart();

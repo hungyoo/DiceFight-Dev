@@ -108,14 +108,14 @@ function fxCenter(){const g=G,r=g.rep,ph=g.phase,tut=fxTut();let h='';
       const grp=(i)=>{const isAtk=W===i,ids=isAtk?atk:blk,md=isAtk?'atk':'def',val=isAtk?`⚔ ${r.play?r.play.dmg:0}`:`🛡 ${r.block?r.block.value:0}`;
         return `<div class="fgrp ${i?'r':'l'}"><div class="flab">${i===0?'赤羽':esc(G.P[1].label)}　<b>${val}</b></div><div class="frow" style="--cols:${Math.max(1,Math.min(4,ids.length))}">${ids.length?ids.map(id=>`<button class="frev${F.rev&&F.rev.id===id&&F.rev.m===md?' on':''}" data-act="fxRev" data-id="${id}" data-m="${md}" aria-label="${esc(CARD[id].name)} 詳細資訊">${CardView.chip(id)}</button>`).join(''):'<span class="fnone">沒有出牌</span>'}</div><span class="frtag ${md}">${isAtk?'攻擊方':'防守方'}</span></div>`;};
       h=`<div class="freveal">${grp(0)}<span class="fvs">VS</span>${grp(1)}</div>
-        <p class="fsub">本回合損血：赤羽 <b>${r.damage?r.damage[0]:0}</b>・${esc(G.P[1].label)} <b>${r.damage?r.damage[1]:0}</b></p><div class="finfo revi${F.rev?'':' empty'}" aria-live="polite">${F.rev?fxInfo(F.rev.id,F.rev.m):''}</div>`;}}
+        <p class="fsub">${TL('本回合損血：赤羽','Damage taken this round: Red Wing')} <b>${r.damage?r.damage[0]:0}</b>・${esc(G.P[1].label)} <b>${r.damage?r.damage[1]:0}</b></p><div class="finfo revi${F.rev?'':' empty'}" aria-live="polite">${F.rev?fxInfo(F.rev.id,F.rev.m):''}</div>`;}}
   return `${tut}<div class="fcenter${F.anim?' anim':''}">${h}</div>`;}
 function fxRpsInfo(s){const lose=RPS_ORDER.find(t=>TYPES[t].beats===s);return `<b>${ICON[s]} ${TYPES[s].name}</b>　克制 ${ICON[TYPES[s].beats]}（贏了成為進攻方）　｜　被 ${ICON[lose]} 克制（輸了成為防守方）　｜　出一樣的拳就比點數骰`;}
 /* 技能說明依身分顯示：進攻方看升冪與出牌技能，防守方只看減傷技能 */
 function fxInfo(id,m){const c=CARD[id],def=m?m==='def':G&&G.rep&&G.rep.winner===1;
   const at=`<span class="fattr" style="--gc:${ATTR[c.attr].color}">${ATTR[c.attr].name}</span>`;
-  return def?`<b>${esc(c.name)}</b>${at}　減傷 ${c.block}　｜　減傷技能：${esc(c.bt)}`
-    :`<b>${esc(c.name)}</b>${at}　傷害 ${c.dmg}　｜　升冪：${esc(ascText(c))}　｜　出牌技能：${esc(c.pt)}`;}
+  return def?`<b>${esc(c.name)}</b>${at}　${TL('減傷','Block')} ${c.block}　｜　${TL('減傷技能','Block Skill')}：${esc(c.bt)}`
+    :`<b>${esc(c.name)}</b>${at}　${TL('傷害','DMG')} ${c.dmg}　｜　${TL('升冪','Chain')}：${esc(ascText(c))}　｜　${TL('出牌技能','Attack Skill')}：${esc(c.pt)}`;}
 /* 滑鼠移到卡牌上：卡牌發光浮起，上方顯示技能說明；移開後回到最後點選那張的說明 */
 document.addEventListener('mouseover',e=>{const box=document.querySelector('#fightStage .finfo');if(!box||!G||!e.target.closest)return;
   if(box.classList.contains('revi')){const b=e.target.closest('#fightStage .frev');const rv=b?{id:b.dataset.id,m:b.dataset.m}:F.rev;box.innerHTML=rv?fxInfo(rv.id,rv.m):'';box.classList.toggle('empty',!rv);return;}

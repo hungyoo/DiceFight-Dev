@@ -1,5 +1,18 @@
 /* DICE FIGHT 畫面內容：主畫面延伸頁：遊戲規則、更新紀錄、卡牌圖鑑。載入時由 VIEW() 填進 index.html 裡同 id 的空容器。 */
-VIEW('s-rules',`<div class="wrap">
+VIEW('s-rules',LANG==='en'?`<div class="wrap">
+  <div class="topbar"><h2>Game Rules</h2><button data-act="go" data-to="hub">Back to Home</button></div>
+  <div class="rules">
+    <div><h3>How to Win</h3><p>Bring the opponent's HP to 0 to win. After the RPS result each round, both sides draw cards (no hand limit).</p>
+      <h3>Fists and Dice</h3><p>Each round, both sides <b>secretly pick a fist</b> (✌️ / ✊ / ✋). After they're revealed, each side rolls a <b>point die</b> (1–6).</p></div>
+    <div><h3>Stance Duel</h3><p>Just like rock-paper-scissors: ✌️ beats ✋, ✋ beats ✊, ✊ beats ✌️. The winner becomes the <b>attacker</b> and the loser becomes the <b>defender</b>.</p><p>If the stances match, compare point dice: the higher one attacks. If the points also match, it's a tie and neither side plays cards.</p></div>
+    <div><h3>Playing Cards</h3><p>The attacker uses their <b>Action Points as a budget</b>: play any number of skill cards as long as their total points stay within the budget. You choose the order, or play nothing. Each card deals its damage.</p>
+      <h3>Chain Skills</h3><p>Play <b>1→2</b>, <b>2→3</b> or <b>1→2→3</b> in a row anywhere in your play order (it doesn't have to start with the first card). After a Chain reaches 3, playing a 1 continues it (e.g. 2→3→1), but 3→1 alone doesn't count. Every card in the Chain triggers its Chain skill. For 1→1→2, only the last 1→2 triggers: extra damage, extra draws, or extra points (more budget this round, so you can keep playing). Cards outside a Chain only deal their base damage.</p></div>
+    <div><h3>Card Skills</h3><p>Each card has two skills: the <b>Attack Skill</b> triggers when it's played to attack, and the <b>Block Skill</b> triggers when it's used to block. Some skills affect the next round (Action Points ±1, Block −3), shown when the next round's dice are rolled. Card skills and Chain skills are separate and can trigger together.</p></div>
+    <div><h3>Blocking</h3><p>The defender chooses block cards without seeing the attacker's cards (both are revealed together): play 1 card, or several in a Chain (1→2, 2→3, 1→2→3) whose total points stay within your Action Points. Block values stack and cancel damage (min 0). Chain skills don't trigger when blocking. You may also choose not to block.</p></div>
+    <div><h3>Characters and Traits</h3><p>Characters come in three types, <b>Strength</b>, <b>Agility</b> and <b>Technique</b>, and each has one trait:</p><ul id="traitRules"></ul></div>
+    <div><h3>Deck</h3><p>A deck holds 30 cards, with at most 3 copies of each. You start with 5 cards in hand. Used cards (block cards included) go to the discard pile, which is shuffled back into the deck when the deck runs out.</p></div>
+  </div>
+</div>`:`<div class="wrap">
   <div class="topbar"><h2>遊戲規則</h2><button data-act="go" data-to="hub">返回主畫面</button></div>
   <div class="rules">
     <div><h3>勝利條件</h3><p>雙方各 50 HP，對手 HP 歸零即獲勝。每回合猜拳結果出來後，雙方各抽 2 張牌（手牌沒有上限）。</p>
@@ -14,11 +27,11 @@ VIEW('s-rules',`<div class="wrap">
   </div>
 </div>`);
 VIEW('s-log',`<div class="wrap">
-  <div class="topbar"><h2>更新紀錄</h2><button data-act="go" data-to="hub">返回主畫面</button></div>
+  <div class="topbar"><h2>${TL('更新紀錄','Update Notes')}</h2><button data-act="go" data-to="hub">${TL('返回主畫面','Back to Home')}</button></div>${LANG==='en'?'<p class="mute">Update notes are written in Chinese.</p>':''}
   <div class="clog" id="clog"></div>
 </div>`);
 VIEW('s-cards',`<div class="wrap">
-  <div class="topbar"><h2>卡牌資料</h2><button data-act="go" data-to="hub">返回主畫面</button></div>
-  <p class="mute">v4.0 卡池共 12 種。卡面左上角數字是技能點數，左下紅色是傷害、藍色是減傷，右下寶石是屬性（紅＝力量、黃＝敏捷、藍＝技巧）；升冪是在出牌順序中連續打出 1→2、2→3 或 1→2→3 時觸發的技能；每張卡另有出牌技能與減傷技能。</p>
+  <div class="topbar"><h2>${TL('卡牌資料','Cards')}</h2><button data-act="go" data-to="hub">${TL('返回主畫面','Back to Home')}</button></div>
+  ${TL(`<p class="mute">v4.0 卡池共 12 種。卡面左上角數字是技能點數，左下紅色是傷害、藍色是減傷，右下寶石是屬性（紅＝力量、黃＝敏捷、藍＝技巧）；升冪是在出牌順序中連續打出 1→2、2→3 或 1→2→3 時觸發的技能；每張卡另有出牌技能與減傷技能。</p>`,`<p class="mute">The v4.0 card pool has 12 cards. The top-left number is the card's skill points, red at bottom-left is damage, blue is Block, and the gem at bottom-right is its attribute (red = Strength, yellow = Agility, blue = Technique). A Chain skill triggers when you play 1→2, 2→3 or 1→2→3 in a row. Every card also has an Attack Skill and a Block Skill.</p>`)}
   <div class="libgrid" id="libGrid"></div>
 </div>`);

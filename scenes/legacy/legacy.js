@@ -67,8 +67,8 @@ function startAdvBattle(){
 function advSkillHTML(){
   const R=G&&G.story?story:adv;if(!G||!G.adv||!R||!R.owned.length)return '';
   if(G.passRound!==G.round){G.passRound=G.round;G.passNote=[];const foe=G.P[1],own=R.owned;
-    if(own.includes('peek')&&foe.hand.length){const c=foe.hand[Math.floor(Math.random()*foe.hand.length)];G.passNote.push(`「洞悉」：${foe.label} 手上有「${CARD[c].name}」（${CARD[c].pts} 點，傷害 ${CARD[c].dmg}，減傷 ${CARD[c].block}）`);}
-    if(own.includes('predict')&&choice[1]){const no=['atk','grb','def'].filter(t=>t!==choice[1].stance);G.passNote.push(`「預判」：${foe.label} 本回合不會出 ${ICON[no[Math.floor(Math.random()*no.length)]]}`);}}
+    if(own.includes('peek')&&foe.hand.length){const c=foe.hand[Math.floor(Math.random()*foe.hand.length)];G.passNote.push(TL(`「洞悉」：${foe.label} 手上有「${CARD[c].name}」（${CARD[c].pts} 點，傷害 ${CARD[c].dmg}，減傷 ${CARD[c].block}）`,`Insight: ${foe.label} holds "${CARD[c].name}" (${CARD[c].pts} pts, DMG ${CARD[c].dmg}, Block ${CARD[c].block})`));}
+    if(own.includes('predict')&&choice[1]){const no=['atk','grb','def'].filter(t=>t!==choice[1].stance);G.passNote.push(TL('「預判」：'+foe.label+' 本回合不會出 ','Foresight: '+foe.label+' won\'t throw ')+ICON[no[Math.floor(Math.random()*no.length)]]+TL('',' this round'));}}
   return `<div class="advsk"><b>輔助技能（持續生效）</b>${R.owned.map(id=>`<span class="skchip" title="${esc(SKILL[id].desc)}">${esc(SKILL[id].name)}</span>`).join('')}</div>${G.passNote.map(n=>`<p class="advnote">${esc(n)}</p>`).join('')}`;
 }
 function advOverlayHTML(){

@@ -8,7 +8,7 @@ const CardView={
     return `<div class="fcard p${c.pts}${opt.mini?' mini':''}" style="${size}--gc:${at.color}"><div class="fci">
     <div class="fart">${art?`<img src="${art}" alt="">`:`<span class="ficon">${CARD_ICON[id]||'✦'}</span>`}</div>
     <img class="ffr" src="${CARD_FRAME}" alt="">
-    <span class="fpts">${c.pts}</span><span class="fname">${esc(c.name)}</span>
+    <span class="fpts">${c.pts}</span><span class="fname"${c.name.length>10?` style="font-size:${Math.max(26,Math.floor(42*11/c.name.length))}px"`:''}>${esc(c.name)}</span>
     <span class="fnum fa" title="傷害">${c.dmg}</span><span class="fnum fd" title="減傷">${c.block}</span>
     <img class="fgemi" src="${CARD_GEM[c.attr]}" alt="${at.name}" title="${at.name}"></div></div>`;},
   chip(id){const c=CARD[id];

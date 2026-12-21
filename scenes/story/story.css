@@ -182,3 +182,11 @@
 .endcard .endbtns{display:flex;gap:12px;justify-content:center}
 .endcard a.survey{font-weight:800;background:#8b3ab0;color:#fff;border-radius:10px;padding:10px 22px;text-decoration:none}
 .endcard a.survey:hover{filter:brightness(1.15)}
+/* 語言切換（主畫面設定） */
+.stmbox .hlang{display:flex;align-items:center;gap:8px}
+.stmbox .hlang button{flex:1;text-align:center}
+.stmbox .hlang button.on{background:#6b3fa0;border-color:#fff}
+/* 英文版：字比較長，主畫面章節標題縮小 */
+html[lang=en] .hub .hchap h2{font-size:19px;letter-spacing:.02em}
+html[lang=en] .hub .hchap p{font-size:12px}
+html[lang=en] .hub .hbtn span{font-size:16px;letter-spacing:.03em;white-space:nowrap}

@@ -14,7 +14,7 @@ function storyBgUrl(){const L=lineOf(story.i),k=L&&(BG_KEY[L.bg]||'void');return
 const VQ=(x,y,w,h)=>{const k=844/2561;return `left:${(x*k).toFixed(1)}px;top:${(y*k).toFixed(1)}px;width:${(w*k).toFixed(1)}px;height:${(h*k).toFixed(1)}px`;};
 function vsHTML(mid,n,m){const A=CHAR.akabane,bg=storyBgUrl(),V='art/UI/Story/';
   const skills=story.owned.slice(0,4).map((k,j)=>`<span class="vstag vsk" style="${VQ(112+j*228,1262,222,76)}" tabindex="0"><b>${esc(SKILL[k].name)}</b><i class="vstip"><b>輔助技能「${esc(SKILL[k].name)}」</b>${esc(SKILL[k].desc)}（本關持續生效）</i></span>`).join('');
-  return `<div class="vsx" role="dialog" aria-label="對戰前：赤羽 對 ${esc(m.name)}">
+  return `<div class="vsx" role="dialog" aria-label="${TL('對戰前：赤羽 對 ','Before battle: Red Wing vs ')}${esc(m.name)}">
   <div class="vsbg"${bg?` style="background-image:url('${bg}')"`:''}></div>
   <img class="vspor" src="art/Character/RedWind/RedWind_普通.webp" alt="赤羽" style="${VQ(80,150,1000,1360)}">
   <div class="vsmon" style="${VQ(1470,280,1040,700)}">${monsterArt(mid,true)}</div>
@@ -55,11 +55,11 @@ function renderStory(){
   let card='';
   if(mid&&stUI.card){const m=CHAR[mid],n=SL().filter((r,k)=>k<=story.i&&r[7].startsWith('戰鬥：')).length;
     card=vsHTML(mid,n,m);}
-  const log=stUI.log?`<div class="stlog"><div class="stbar"><button data-act="stLog">關閉紀錄</button></div>${SL().slice(0,story.i+1).map(r=>`<p><b>${esc(r[3]==='旁白'?'':r[3])}</b>${esc(r[6])}</p>`).join('')}</div>`:'';
+  const log=stUI.log?`<div class="stlog"><div class="stbar"><button data-act="stLog">關閉紀錄</button></div>${SL().slice(0,story.i+1).map(r=>`<p><b>${esc(r[3]==='旁白'?'':STORY_SPEAKERS[r[3]]?STORY_SPEAKERS[r[3]].name:T(r[3]))}</b>${esc(r[6])}</p>`).join('')}</div>`:'';
   box.innerHTML=`${bgHTML(L.bg)}${mon}${por}
     <div class="sttitle">${esc(L.scene)}</div>
     <div class="stbar stbtns"><button class="sbtn" data-act="stAuto" aria-pressed="${stUI.auto}" aria-label="自動播放" title="自動播放" style="left:603.4px;top:12.5px;width:49.4px;height:34.9px"><img src="art/UI/Story/Story_Btn_Auto.webp" alt=""></button><button class="sbtn" data-act="stSkip" aria-label="快轉" title="快轉" style="left:657.1px;top:15.2px;width:54.7px;height:28.7px"><img src="art/UI/Story/Story_Btn_Skip.webp" alt=""></button><button class="sbtn" data-act="stLog" aria-label="對話紀錄" title="對話紀錄" style="left:717.4px;top:14.5px;width:54.7px;height:29.0px"><img src="art/UI/Story/Story_Btn_Log.webp" alt=""></button><button class="sbtn" data-act="stMenu" aria-label="選單" title="選單" style="left:776.4px;top:10.9px;width:49.8px;height:34.9px"><img src="art/UI/Story/Story_Btn_Settings.webp" alt=""></button></div>${stUI.menu?`<div class="stmenu" data-act="stMenu"><div class="stmbox" data-act="stNop"><h3>選單</h3><button data-act="stMute">${MUSIC.muted?'🔇 音樂與音效：關（點一下開啟）':'🔊 音樂與音效：開（點一下關閉）'}</button><button data-act="stHub">回到主畫面</button><button data-act="stMenu">關閉</button></div></div>`:''}
-    <div class="tbox${nar?' nar':''}" data-act="stTap" role="button" tabindex="0" aria-label="下一句">${sp?`<span class="tname" style="--nc:${sp.color}"><i></i><b>${esc(sp.name)}</b></span>`:''}<div class="ttext">${esc(shown)}</div>${stUI.typing===null?`<span class="tnext${mid?' fight':''}">${mid?'<em>⚔ 點一下進入戰鬥</em>':''}<img src="art/UI/Story/Story_Next.webp" alt=""></span>`:''}</div>${card}${log}`;
+    <div class="tbox${nar?' nar':''}" data-act="stTap" role="button" tabindex="0" aria-label="${TL('下一句','Next line')}">${sp?`<span class="tname" style="--nc:${sp.color}"><i></i><b>${esc(sp.name)}</b></span>`:''}<div class="ttext">${esc(shown)}</div>${stUI.typing===null?`<span class="tnext${mid?' fight':''}">${mid?'<em>⚔ 點一下進入戰鬥</em>':''}<img src="art/UI/Story/Story_Next.webp" alt=""></span>`:''}</div>${card}${log}`;
   stUI.lastI=story.i;
 }
 function typeLine(){
@@ -88,12 +88,12 @@ function startStoryBattle(){
 }
 function tutorHTML(){
   if(!G||!G.tutorial)return '';const ph=G.phase,r=G.rep;let t='';
-  if(ph==='CHOOSE'&&chooser===0)t=G.round===1?'牠好像很愛出 <b>✊</b>……出 <b>✋</b> 就能克制牠，成為<b>進攻方</b>！':'看穿對手的出拳習慣，就能一直壓制牠。手上的牌也可以當作選拳參考。';
-  else if(ph==='PLAY'&&r&&r.winner===0)t='點數骰決定這回合能出幾點的牌。依序點選手牌，排成 <b>1→2</b>、<b>2→3</b> 或 <b>1→2→3</b> 的升冪會觸發技能！';
-  else if(ph==='BLOCK'&&r&&r.winner===1)t='被克制了，這回合我們是<b>防守方</b>。別慌，可以依升冪順序出牌來<b>減傷</b>，減傷會累加。';
-  else if(ph==='ROUND_END')t=G.rep&&G.rep.winner==null?'平手了！姿態和點數都一樣，這回合誰都不能出牌。下一回合再猜一次。':'看看雙方各受到多少傷害。準備好就進入下一回合。';
-  else if(ph==='PLAY'||ph==='BLOCK')t='對手正在行動，看看牠會怎麼出牌。';
-  return t?`<div class="tutor"><img src="${RW_HEAD}" alt=""><p><b>赤羽</b>　${t}</p></div>`:'';
+  if(ph==='CHOOSE'&&chooser===0)t=G.round===1?TL('牠好像很愛出 <b>✊</b>……出 <b>✋</b> 就能克制牠，成為<b>進攻方</b>！','It seems to love throwing <b>✊</b>… Throw <b>✋</b> to beat it and become the <b>attacker</b>!'):TL('看穿對手的出拳習慣，就能一直壓制牠。手上的牌也可以當作選拳參考。','Read the opponent\'s habits and you can keep it pinned down. Your hand can also help you pick a fist.');
+  else if(ph==='PLAY'&&r&&r.winner===0)t=TL('點數骰決定這回合能出幾點的牌。依序點選手牌，排成 <b>1→2</b>、<b>2→3</b> 或 <b>1→2→3</b> 的升冪會觸發技能！','The point die sets how many points of cards you can play. Tap cards in order: a Chain of <b>1→2</b>, <b>2→3</b> or <b>1→2→3</b> triggers skills!');
+  else if(ph==='BLOCK'&&r&&r.winner===1)t=TL('被克制了，這回合我們是<b>防守方</b>。別慌，可以依升冪順序出牌來<b>減傷</b>，減傷會累加。','We got beaten. This round we\'re the <b>defender</b>. Don\'t panic: play cards in a Chain to <b>block</b>, and Block stacks up.');
+  else if(ph==='ROUND_END')t=G.rep&&G.rep.winner==null?TL('平手了！姿態和點數都一樣，這回合誰都不能出牌。下一回合再猜一次。','A tie! Same stance and points, so nobody can play cards this round. Try again next round.'):TL('看看雙方各受到多少傷害。準備好就進入下一回合。','Check how much damage each side took. When you\'re ready, go to the next round.');
+  else if(ph==='PLAY'||ph==='BLOCK')t=TL('對手正在行動，看看牠會怎麼出牌。','The opponent is acting. Let\'s see what it plays.');
+  return t?`<div class="tutor"><img src="${RW_HEAD}" alt=""><p><b>${esc(T('赤羽'))}</b>　${t}</p></div>`:'';
 }
 /* ===== 獲勝畫面（使用者繪製，設計座標 2561×1441）：選一張輔助技能卡，再按「開始」繼續 ===== */
 function winHTML(m,heal){const bg=storyBgUrl(),V='art/UI/Story/',sel=stUI.pick,xs=[1150,1460,1790];
@@ -122,8 +122,8 @@ function clearHTML(m){const bg=storyBgUrl(),V='art/UI/Story/';
   </div>`;}
 function storyOverlayHTML(){
   const w=G.winner===0,m=CHAR[story.fight],boss=m.cls==='魔王';
-  const reveal=`<p class="reveal">${esc(m.name)}的習性：${esc(m.desc)}</p>`;
-  if(!w)return `<div class="ovbox">${monsterArt(m.id,true)}<h2>戰鬥失敗</h2><p>赤羽倒在了${esc(m.name)}面前。</p>${reveal}<div class="row" style="justify-content:center"><button class="pri" data-act="stRetry">再挑戰一次</button><button data-act="stHub">回到主畫面</button></div></div>`;
+  const reveal=`<p class="reveal">${esc(m.name)}${TL('的習性：','\'s habit: ')}${esc(m.desc)}</p>`;
+  if(!w)return `<div class="ovbox">${monsterArt(m.id,true)}<h2>戰鬥失敗</h2><p>${TL(`赤羽倒在了${esc(m.name)}面前。`,`Red Wing fell before the ${esc(m.name)}.`)}</p>${reveal}<div class="row" style="justify-content:center"><button class="pri" data-act="stRetry">再挑戰一次</button><button data-act="stHub">回到主畫面</button></div></div>`;
   const heal=Math.min(STORY_HP,G.P[0].hp+STORY_HEAL);
   if(boss)return clearHTML(m);
   if(!story.reward){story.reward=SKILLS.filter(k=>!story.owned.includes(k.id)).map(k=>k.id).sort(()=>Math.random()-.5).slice(0,3);saveStory();}
