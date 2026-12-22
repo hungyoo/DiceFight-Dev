@@ -25,7 +25,8 @@ function fxAdvance(){const g=G;if(!g)return;const r=g.rep;
   if(g.phase==='PLAY'&&g.P[r.winner].ai){stepPlay(g,aiPlayChoice(g,r.winner));}
   if(g.phase==='BLOCK'&&g.P[1-r.winner].ai){stepBlock(g,aiBlockChoice(g,1-r.winner));}
   if(g.phase==='RESOLVE'&&!(r.winner===1&&!r.fxReady)){stepResolve(g);
-    if(r.play&&r.play.ids&&r.play.ids.length){const dmg=r.damage?Math.max(...r.damage):0;MUSIC.sfx(dmg>0?'hit':'block');}}
+    if(r.play&&r.play.ids&&r.play.ids.length){const dmg=r.damage?Math.max(...r.damage):0;MUSIC.sfx(dmg>0?'hit':'block');
+      if(!FAST)F.atk={t:performance.now(),n:r.play.ids.length,by:r.winner,round:g.round};}}
   seq=[];F.info=null;
   if(g.phase==='GAME_OVER'){saveMatch(g);F.ko={t:performance.now()+(FAST?0:KO_HOLD)};renderFight();
     /* 倒下動畫＋勝利／敗北字樣，約 3 秒或點一下畫面後進入結果頁 */

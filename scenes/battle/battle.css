@@ -229,3 +229,9 @@ button.fslot{pointer-events:none}.fhit{position:absolute;left:0;top:0;bottom:0;p
 @keyframes dieRoll{to{background-position:-276px 0}}
 #fightStage .fdie.img.mini{width:38px;height:38px}
 #fightStage .fdie.img.out{animation:rpsOut .45s ease-in forwards}
+/* 攻擊特效：8 格連續圖，蓋在防守方身上，大小約等於角色；敵人攻擊時水平反轉 */
+.fatk{position:absolute;z-index:3;height:340px;aspect-ratio:380/508;pointer-events:none;background-size:800% 100%;background-repeat:no-repeat;
+  animation:fatkRun .76s steps(8,jump-none) both,fatkOut .22s ease-out .76s both;animation-delay:var(--d,0ms),calc(var(--d,0ms) + .76s)}
+.fatk.onmon{left:512px;top:62px}.fatk.onme{left:30px;bottom:40px}.fatk.flip{transform:scaleX(-1)}
+@keyframes fatkRun{from{background-position:0 0}to{background-position:100% 0}}
+@keyframes fatkOut{from{opacity:1}to{opacity:0}}

@@ -80,7 +80,15 @@ function fxStand(){const r=G.rep,end=G.phase==='ROUND_END'||G.phase==='GAME_OVER
   /* 型態改變：舊圖淡出、新圖淡入（用負的 animation-delay 讓重繪時動畫不會重來） */
   const fd=F.fade&&F.fade.round===G.round?F.fade:null,el=fd?Math.round(performance.now()-fd.t):0;
   const fade=fd&&el<2400?`<img class="ftr mimg fold" src="${fd.from}" alt="" style="animation-delay:-${el}ms">`:'';
-  return `<img class="fstand${hit(0)}" src="art/Character/RedWind/RedWind_${pose}.webp" alt="赤羽"><div class="fmon${hit(1)}${fade?' fading':''}">${fade}${monsterArt(G.P[1].char,false).replace('<img ',fade?`<img style="animation-delay:-${el}ms" `:'<img ')}</div>`;}
+  return `<img class="fstand${hit(0)}" src="art/Character/RedWind/RedWind_${pose}.webp" alt="赤羽"><div class="fmon${hit(1)}${fade?' fading':''}">${fade}${monsterArt(G.P[1].char,false).replace('<img ',fade?`<img style="animation-delay:-${el}ms" `:'<img ')}</div>${fxAtkHTML()}`;}
+/* 攻擊特效：依攻擊方出牌數選特效，在防守方的位置播放；敵人攻擊時水平反轉
+   2 張以下 Comic、3～5 張 Ultimate、6 張以上 Heavy；每組 8 格連續圖 */
+const FX_ATK_MS=760,FX_ATK_OUT=220;
+const FX_ATK_ART=['Comic','Ultimate','Heavy'].map(k=>`art/Effect/Fx_${k}.webp`);
+FX_ATK_ART.forEach(u=>{const i=new Image();i.src=u;});
+function fxAtkHTML(){const A=F.atk;if(!A||!G||A.round!==G.round)return '';const el=Math.round(performance.now()-A.t);
+  if(el>FX_ATK_MS+FX_ATK_OUT)return '';const k=A.n<=2?0:A.n<=5?1:2;
+  return `<div class="fatk ${A.by?'onme flip':'onmon'}" style="background-image:url('${FX_ATK_ART[k]}');--d:-${el}ms" aria-hidden="true"></div>`;}
 function fxSayHTML(){return F.say?`<div class="tutor say"><img src="${RW_HEAD}" alt=""><p><b>赤羽</b>　${esc(F.say)}</p></div>`:'';}
 function fxTut(){const t=F.say?fxSayHTML():tutorHTML();if(!t||F.anim)return '';
   if(F.tutText!==t){F.tutText=t;F.tutOff=false;clearTimeout(F.tutTimer);F.tutTimer=setTimeout(()=>{if(F.tutText===t){F.tutOff=true;if(G)renderFight();}},10000);}
