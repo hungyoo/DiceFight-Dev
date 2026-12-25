@@ -1,0 +1,48 @@
+{
+ "skills": [
+  {
+   "id": "reroll",
+   "name": "重擲",
+   "desc": "每回合點數骰都擲兩次，取較高者"
+  },
+  {
+   "id": "peek",
+   "name": "洞悉",
+   "desc": "每回合開始時，隨機公開敵人 1 張手牌"
+  },
+  {
+   "id": "cheer",
+   "name": "鼓舞",
+   "desc": "每回合結束時回復 2 HP"
+  },
+  {
+   "id": "predict",
+   "name": "預判",
+   "desc": "每回合選拳前，得知敵人本回合「不會出」的一種拳"
+  },
+  {
+   "id": "focus",
+   "name": "集中",
+   "desc": "靠克制成為進攻方時，出牌預算 +1"
+  }
+ ],
+ "hero_skills": {
+  "akabane": {
+   "id": "observe",
+   "name": "觀察",
+   "icon": "👁",
+   "use": [
+    "rps"
+   ],
+   "charge": 4,
+   "start": "full",
+   "dur": 3,
+   "summary": "可以看穿對手的出拳策略，維持三回合"
+  }
+ },
+ "hero_use_text": {
+  "rps": "猜拳階段（出拳前）",
+  "play": "進攻出牌時",
+  "block": "防守選減傷時"
+ }
+}
