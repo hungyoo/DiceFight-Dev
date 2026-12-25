@@ -1,0 +1,4 @@
+# Godot 自動產生的快取，不用進版本控制
+.godot/
+*.import.tmp
+/android/

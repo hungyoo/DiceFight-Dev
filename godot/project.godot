@@ -1,0 +1,28 @@
+; DICE FIGHT（Godot 版）專案設定
+; 這個檔案由 Godot 讀取；一般用 Godot 的「專案 → 專案設定」修改即可
+
+config_version=5
+
+[application]
+
+config/name="DICE FIGHT"
+config/description="1v1 卡牌 + 骰子 + 猜拳格鬥（Godot 改寫版）"
+config/version="0.1.0"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.4")
+
+[display]
+
+window/size/viewport_width=2560
+window/size/viewport_height=1440
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/handheld/orientation=0
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=1
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
