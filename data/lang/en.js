@@ -38,7 +38,7 @@ const CHAR_EN={
  m_lord:['Dark Lord','Boss','Layers','Total Block +3 when blocking; below 2/3 HP, plays the fist that beats your last one'],
  m_boss:['Broken Self','Boss','Collapse','Uses your Other Self\'s trait; below half HP it reads your hand']};
 Object.entries(CHAR_EN).forEach(([id,[n,c,t,d]])=>{const o=CHAR[id];if(o){o.name=n;o.cls=c;o.trait=t;o.desc=d;}});
-const OBS_EN={m_cloud:'Mostly plays ✊ (about 80%), sometimes random.',m_shade:'Alternates every round: ✌️ when split, ✊ when merged (about 80%).',m_lord:'Random above 2/3 HP; below 2/3 HP, plays the fist that beats your last one.'};
+const OBS_EN={m_cloud:'Mostly plays ✊ (about 90%), sometimes random.',m_shade:'Alternates every round: ✌️ when split, ✊ when merged (about 80%).',m_lord:'Random above 2/3 HP; below 2/3 HP, plays the fist that beats your last one.'};
 Object.assign(OBS_TEXT,OBS_EN);
 /* ---------- 輔助技能、主角技能 ---------- */
 const SKILL_EN={reroll:['Reroll','Roll the point die twice each round and keep the higher'],peek:['Insight','Each round, reveal 1 random card in the enemy\'s hand'],

@@ -1,0 +1,354 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/story/vs_screen.gd" id="script"]
+[ext_resource type="Shader" path="res://scripts/battle/glow.gdshader" id="glow"]
+[ext_resource type="Texture2D" path="res://art/UI/Story/Story_BG_Void.webp" id="bg"]
+[ext_resource type="Texture2D" path="res://art/Character/RedWind/RedWind_普通.webp" id="red"]
+[ext_resource type="Texture2D" path="res://art/Monster/Shade01/Shade01.webp" id="monster"]
+[ext_resource type="Texture2D" path="res://art/UI/Story/VS_Frame.webp" id="frame"]
+[ext_resource type="Texture2D" path="res://art/UI/Story/VS_BoxL.webp" id="boxl"]
+[ext_resource type="Texture2D" path="res://art/UI/Story/VS_BoxR.webp" id="boxr"]
+[ext_resource type="Texture2D" path="res://art/UI/Story/VS_Emblem.webp" id="emblem"]
+[ext_resource type="Texture2D" path="res://art/UI/Story/VS_Start.webp" id="start"]
+[ext_resource type="Texture2D" path="res://art/UI/Story/VS_SkillFrame.webp" id="tag"]
+[ext_resource type="FontFile" path="res://art/Font/NotoSansTC.ttf" id="font"]
+[ext_resource type="FontVariation" path="res://art/Font/NotoSansTC_Black.tres" id="black"]
+
+[sub_resource type="ShaderMaterial" id="glow"]
+shader = ExtResource("glow")
+shader_parameter/inner_radius = 13.0
+shader_parameter/outer_radius = 31.0
+
+[sub_resource type="FontVariation" id="regular"]
+base_font = ExtResource("font")
+variation_opentype = {
+2003265652: 400
+}
+spacing_glyph = 2
+
+[sub_resource type="StyleBoxFlat" id="tip"]
+content_margin_left = 27.0
+content_margin_top = 18.0
+content_margin_right = 27.0
+content_margin_bottom = 18.0
+bg_color = Color(0.078, 0.067, 0.11, 0.95)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.725, 0.651, 1, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[node name="Vs" type="Control"]
+texture_filter = 4
+layout_mode = 3
+anchors_preset = 0
+offset_right = 2560.0
+offset_bottom = 1440.0
+script = ExtResource("script")
+
+[node name="Background" type="TextureRect" parent="."]
+
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 2560.0
+offset_bottom = 1440.0
+mouse_filter = 2
+texture = ExtResource("bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Hero" type="TextureRect" parent="."]
+
+layout_mode = 0
+offset_left = 80.0
+offset_top = 150.0
+offset_right = 987.0
+offset_bottom = 1510.0
+mouse_filter = 2
+texture = ExtResource("red")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Monster" type="TextureRect" parent="."]
+
+layout_mode = 0
+offset_left = 1470.0
+offset_top = 280.0
+offset_right = 2510.0
+offset_bottom = 980.0
+mouse_filter = 2
+texture = ExtResource("monster")
+expand_mode = 1
+stretch_mode = 5
+material = SubResource("glow")
+
+[node name="Frame" type="TextureRect" parent="."]
+
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 2560.0
+offset_bottom = 1440.0
+mouse_filter = 2
+texture = ExtResource("frame")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="BoxL" type="TextureRect" parent="."]
+
+layout_mode = 0
+offset_left = 7.0
+offset_top = 941.0
+offset_right = 1256.0
+offset_bottom = 1388.0
+mouse_filter = 2
+texture = ExtResource("boxl")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="BoxR" type="TextureRect" parent="."]
+
+layout_mode = 0
+offset_left = 1290.0
+offset_top = 919.0
+offset_right = 2491.0
+offset_bottom = 1340.0
+mouse_filter = 2
+texture = ExtResource("boxr")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="HeroName" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 979.0
+offset_right = 1040.0
+offset_bottom = 1063.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.545, 0.227, 0.69, 1)
+theme_override_fonts/bold_font = ExtResource("black")
+theme_override_font_sizes/bold_font_size = 52
+theme_override_font_sizes/normal_font_size = 52
+bbcode_enabled = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="MonsterName" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 1486.0
+offset_top = 979.0
+offset_right = 2386.0
+offset_bottom = 1063.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.545, 0.227, 0.69, 1)
+theme_override_fonts/bold_font = ExtResource("black")
+theme_override_font_sizes/bold_font_size = 52
+theme_override_font_sizes/normal_font_size = 52
+bbcode_enabled = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="HeroDesc" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 372.0
+offset_top = 1062.0
+offset_right = 1072.0
+offset_bottom = 1252.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.114, 0.09, 0.149, 1)
+theme_override_font_sizes/normal_font_size = 35
+theme_override_constants/line_separation = 4
+bbcode_enabled = true
+scroll_active = false
+autowrap_mode = 3
+
+[node name="MonsterDesc" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 1717.0
+offset_top = 1062.0
+offset_right = 2407.0
+offset_bottom = 1252.0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.114, 0.09, 0.149, 1)
+theme_override_font_sizes/normal_font_size = 35
+theme_override_constants/line_separation = 4
+bbcode_enabled = true
+scroll_active = false
+autowrap_mode = 3
+
+[node name="HeroTrait" type="Control" parent="."]
+layout_mode = 0
+offset_left = 126.0
+offset_top = 1046.0
+offset_right = 348.0
+offset_bottom = 1122.0
+mouse_filter = 2
+
+[node name="Fill" type="Polygon2D" parent="HeroTrait"]
+color = Color(0.639, 0.125, 0.227, 1)
+polygon = PackedVector2Array(8, 68, 175, 68, 202, 51, 208, 12, 17, 12)
+
+[node name="Frame" type="TextureRect" parent="HeroTrait"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 222.0
+offset_bottom = 76.0
+mouse_filter = 2
+texture = ExtResource("tag")
+expand_mode = 1
+
+[node name="Text" type="Label" parent="HeroTrait"]
+layout_mode = 0
+offset_left = -12.0
+offset_top = 3.0
+offset_right = 210.0
+offset_bottom = 79.0
+theme_override_fonts/font = SubResource("regular")
+theme_override_font_sizes/font_size = 30
+text = "豪腕"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MonsterTrait" type="Control" parent="."]
+layout_mode = 0
+offset_left = 1471.0
+offset_top = 1046.0
+offset_right = 1693.0
+offset_bottom = 1122.0
+mouse_filter = 2
+
+[node name="Fill" type="Polygon2D" parent="MonsterTrait"]
+color = Color(0.247, 0.667, 0.173, 1)
+polygon = PackedVector2Array(8, 68, 175, 68, 202, 51, 208, 12, 17, 12)
+
+[node name="Frame" type="TextureRect" parent="MonsterTrait"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 222.0
+offset_bottom = 76.0
+mouse_filter = 2
+texture = ExtResource("tag")
+expand_mode = 1
+
+[node name="Text" type="Label" parent="MonsterTrait"]
+layout_mode = 0
+offset_left = -12.0
+offset_top = 3.0
+offset_right = 210.0
+offset_bottom = 79.0
+theme_override_fonts/font = SubResource("regular")
+theme_override_font_sizes/font_size = 30
+text = "豪腕"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SkillTag" type="Control" parent="."]
+visible
+=
+false
+layout_mode = 0
+offset_left = 112.0
+offset_top = 1262.0
+offset_right = 334.0
+offset_bottom = 1338.0
+mouse_filter = 0
+
+[node name="Fill" type="Polygon2D" parent="SkillTag"]
+color = Color(0.067, 0.067, 0.067, 1)
+polygon = PackedVector2Array(8, 68, 175, 68, 202, 51, 208, 12, 17, 12)
+
+[node name="Frame" type="TextureRect" parent="SkillTag"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 222.0
+offset_bottom = 76.0
+mouse_filter = 2
+texture = ExtResource("tag")
+expand_mode = 1
+
+[node name="Text" type="Label" parent="SkillTag"]
+layout_mode = 0
+offset_left = -12.0
+offset_top = 3.0
+offset_right = 210.0
+offset_bottom = 79.0
+theme_override_fonts/font = SubResource("regular")
+theme_override_font_sizes/font_size = 27
+text = "豪腕"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Skills" type="Control" parent="."]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 1262.0
+offset_right = 1024.0
+offset_bottom = 1338.0
+mouse_filter = 2
+
+[node name="Emblem" type="TextureRect" parent="."]
+
+layout_mode = 0
+offset_left = 1004.0
+offset_top = 240.0
+offset_right = 1605.0
+offset_bottom = 841.0
+mouse_filter = 2
+texture = ExtResource("emblem")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Start" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1074.0
+offset_top = 725.0
+offset_right = 1471.0
+offset_bottom = 918.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("start")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Text" type="Label" parent="Start"]
+layout_mode = 0
+offset_left = -6.0
+offset_top = 0.0
+offset_right = 391.0
+offset_bottom = 193.0
+theme_override_colors/font_shadow_color = Color(0.69, 0.478, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 6
+theme_override_fonts/font = ExtResource("black")
+theme_override_font_sizes/font_size = 67
+text = "開始"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tip" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 112.0
+offset_top = 1050.0
+offset_right = 719.0
+offset_bottom = 1250.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("tip")
+
+[node name="Text" type="RichTextLabel" parent="Tip"]
+custom_minimum_size = Vector2(553, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 33
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 3

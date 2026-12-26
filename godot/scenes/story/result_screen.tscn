@@ -1,0 +1,512 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/story/result_screen.gd" id="script"]
+[ext_resource type="Shader" path="res://scripts/battle/glow.gdshader" id="glow"]
+[ext_resource type="PackedScene" path="res://scenes/story/reward_card.tscn" id="card"]
+[ext_resource type="Texture2D" path="res://art/UI/Story/Story_BG_Void.webp" id="bg"]
+[ext_resource type="Texture2D" path="res://art/Character/RedWind/RedWind_普通.webp" id="red"]
+[ext_resource type="Texture2D" path="res://art/UI/Story/Win_Panel.webp" id="panel"]
+[ext_resource type="Texture2D" path="res://art/UI/Story/VS_Start.webp" id="start"]
+[ext_resource type="Texture2D" path="res://art/Monster/Shade01/Shade01.webp" id="monster"]
+[ext_resource type="Texture2D" path="res://art/UI/Story/Clear_Title.webp" id="clear_title"]
+[ext_resource type="Texture2D" path="res://art/UI/Story/Clear_Box.webp" id="clear_box"]
+[ext_resource type="FontVariation" path="res://art/Font/NotoSansTC_Black.tres" id="black"]
+
+[sub_resource type="ShaderMaterial" id="glow"]
+shader = ExtResource("glow")
+shader_parameter/inner_radius = 12.0
+shader_parameter/outer_radius = 28.0
+
+[sub_resource type="StyleBoxFlat" id="habit"]
+content_margin_left = 36.0
+content_margin_top = 18.0
+content_margin_right = 36.0
+content_margin_bottom = 18.0
+bg_color = Color(1, 1, 1, 0.15)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="yellow"]
+content_margin_left = 44.0
+content_margin_top = 18.0
+content_margin_right = 44.0
+content_margin_bottom = 18.0
+bg_color = Color(1, 0.8, 0, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="yellow_hover"]
+content_margin_left = 44.0
+content_margin_top = 18.0
+content_margin_right = 44.0
+content_margin_bottom = 18.0
+bg_color = Color(1, 0.88, 0.35, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="white"]
+content_margin_left = 44.0
+content_margin_top = 18.0
+content_margin_right = 44.0
+content_margin_bottom = 18.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="white_hover"]
+content_margin_left = 44.0
+content_margin_top = 18.0
+content_margin_right = 44.0
+content_margin_bottom = 18.0
+bg_color = Color(0.85, 0.82, 0.92, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="purple"]
+content_margin_left = 66.0
+content_margin_top = 30.0
+content_margin_right = 66.0
+content_margin_bottom = 30.0
+bg_color = Color(0.545, 0.227, 0.69, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="purple_hover"]
+content_margin_left = 66.0
+content_margin_top = 30.0
+content_margin_right = 66.0
+content_margin_bottom = 30.0
+bg_color = Color(0.627, 0.31, 0.78, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="gold"]
+content_margin_left = 66.0
+content_margin_top = 30.0
+content_margin_right = 66.0
+content_margin_bottom = 30.0
+bg_color = Color(1, 0.831, 0, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="StyleBoxFlat" id="gold_hover"]
+content_margin_left = 66.0
+content_margin_top = 30.0
+content_margin_right = 66.0
+content_margin_bottom = 30.0
+bg_color = Color(1, 0.9, 0.35, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[node name="Result" type="Control"]
+texture_filter = 4
+layout_mode = 3
+anchors_preset = 0
+offset_right = 2560.0
+offset_bottom = 1440.0
+script = ExtResource("script")
+
+[node name="Win" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 2560.0
+offset_bottom = 1440.0
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="Win"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 2560.0
+offset_bottom = 1440.0
+mouse_filter = 2
+texture = ExtResource("bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Hero" type="TextureRect" parent="Win"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 140.0
+offset_right = 1010.0
+offset_bottom = 1580.0
+mouse_filter = 2
+texture = ExtResource("red")
+expand_mode = 1
+
+[node name="Panel" type="TextureRect" parent="Win"]
+layout_mode = 0
+offset_left = 972.0
+offset_top = 0.0
+offset_right = 2273.0
+offset_bottom = 1433.0
+mouse_filter = 2
+texture = ExtResource("panel")
+expand_mode = 1
+
+[node name="Bar1" type="Label" parent="Win"]
+layout_mode = 0
+offset_left = 1140.0
+offset_top = 600.0
+offset_right = 2140.0
+offset_bottom = 691.0
+theme_override_fonts/font = ExtResource("black")
+theme_override_font_sizes/font_size = 61
+text = "擊敗"
+vertical_alignment = 1
+
+[node name="Bar2" type="RichTextLabel" parent="Win"]
+layout_mode = 0
+offset_left = 1150.0
+offset_top = 737.0
+offset_right = 2150.0
+offset_bottom = 828.0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("black")
+theme_override_font_sizes/normal_font_size = 58
+bbcode_enabled = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Pick" type="Label" parent="Win"]
+layout_mode = 0
+offset_left = 1152.0
+offset_top = 860.0
+offset_right = 2152.0
+offset_bottom = 939.0
+theme_override_colors/font_color = Color(0.114, 0.09, 0.149, 1)
+theme_override_fonts/font = ExtResource("black")
+theme_override_font_sizes/font_size = 52
+text = "選擇一個輔助技能"
+vertical_alignment = 1
+
+[node name="Card1" parent="Win" instance=ExtResource("card")]
+layout_mode = 0
+offset_left = 1150.0
+offset_top = 945.0
+offset_right = 1441.0
+offset_bottom = 1348.0
+
+[node name="Card2" parent="Win" instance=ExtResource("card")]
+layout_mode = 0
+offset_left = 1460.0
+offset_top = 945.0
+offset_right = 1751.0
+offset_bottom = 1348.0
+
+[node name="Card3" parent="Win" instance=ExtResource("card")]
+layout_mode = 0
+offset_left = 1790.0
+offset_top = 945.0
+offset_right = 2081.0
+offset_bottom = 1348.0
+
+[node name="Start" type="TextureButton" parent="Win"]
+layout_mode = 0
+offset_left = 2113.0
+offset_top = 1201.0
+offset_right = 2510.0
+offset_bottom = 1394.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("start")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Text" type="Label" parent="Win/Start"]
+layout_mode = 0
+offset_left = -6.0
+offset_top = 0.0
+offset_right = 391.0
+offset_bottom = 193.0
+theme_override_colors/font_shadow_color = Color(0.69, 0.478, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 6
+theme_override_fonts/font = ExtResource("black")
+theme_override_font_sizes/font_size = 67
+text = "開始"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Lose" type="ColorRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 2560.0
+offset_bottom = 1440.0
+mouse_filter = 2
+color = Color(0.078, 0.078, 0.078, 1)
+
+[node name="Box" type="VBoxContainer" parent="Lose"]
+layout_mode = 0
+offset_left = 520.0
+offset_top = 0.0
+offset_right = 2040.0
+offset_bottom = 1440.0
+theme_override_constants/separation = 36
+alignment = 1
+
+[node name="Monster" type="TextureRect" parent="Lose/Box"]
+material = SubResource("glow")
+custom_minimum_size = Vector2(450, 300)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+texture = ExtResource("monster")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Lose/Box"]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.33)
+theme_override_constants/shadow_offset_x = 8
+theme_override_constants/shadow_offset_y = 8
+theme_override_fonts/font = ExtResource("black")
+theme_override_font_sizes/font_size = 128
+text = "戰鬥失敗"
+horizontal_alignment = 1
+
+[node name="Line" type="Label" parent="Lose/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+text = "赤羽倒在了怪物面前。"
+horizontal_alignment = 1
+
+[node name="Habit" type="PanelContainer" parent="Lose/Box"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("habit")
+
+[node name="Text" type="RichTextLabel" parent="Lose/Box/Habit"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 38
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+autowrap_mode = 3
+
+[node name="Buttons" type="HBoxContainer" parent="Lose/Box"]
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="Retry" type="Button" parent="Lose/Box/Buttons"]
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.078, 0.078, 0.078, 1)
+theme_override_colors/font_hover_color = Color(0.078, 0.078, 0.078, 1)
+theme_override_colors/font_pressed_color = Color(0.078, 0.078, 0.078, 1)
+theme_override_font_sizes/font_size = 42
+theme_override_styles/normal = SubResource("yellow")
+theme_override_styles/hover = SubResource("yellow_hover")
+theme_override_styles/pressed = SubResource("yellow")
+text = "再挑戰一次"
+
+[node name="Home" type="Button" parent="Lose/Box/Buttons"]
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.078, 0.078, 0.078, 1)
+theme_override_colors/font_hover_color = Color(0.078, 0.078, 0.078, 1)
+theme_override_colors/font_pressed_color = Color(0.078, 0.078, 0.078, 1)
+theme_override_font_sizes/font_size = 42
+theme_override_styles/normal = SubResource("white")
+theme_override_styles/hover = SubResource("white_hover")
+theme_override_styles/pressed = SubResource("white")
+text = "回到主畫面"
+
+[node name="Clear" type="Control" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 2560.0
+offset_bottom = 1440.0
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="Clear"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 2560.0
+offset_bottom = 1440.0
+mouse_filter = 2
+texture = ExtResource("bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Hero" type="TextureRect" parent="Clear"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 140.0
+offset_right = 1010.0
+offset_bottom = 1580.0
+mouse_filter = 2
+texture = ExtResource("red")
+expand_mode = 1
+
+[node name="Title" type="TextureRect" parent="Clear"]
+layout_mode = 0
+offset_left = 1015.0
+offset_top = 27.0
+offset_right = 2501.0
+offset_bottom = 964.0
+mouse_filter = 2
+texture = ExtResource("clear_title")
+expand_mode = 1
+
+[node name="Box" type="TextureRect" parent="Clear"]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 966.0
+offset_right = 2468.0
+offset_bottom = 1437.0
+mouse_filter = 2
+texture = ExtResource("clear_box")
+expand_mode = 1
+
+[node name="Name" type="Label" parent="Clear"]
+layout_mode = 0
+offset_left = 172.0
+offset_top = 1055.0
+offset_right = 772.0
+offset_bottom = 1125.0
+theme_override_colors/font_color = Color(0.545, 0.227, 0.69, 1)
+theme_override_fonts/font = ExtResource("black")
+theme_override_font_sizes/font_size = 57
+text = "赤羽"
+vertical_alignment = 1
+
+[node name="Line" type="Label" parent="Clear"]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 1137.0
+offset_right = 2080.0
+offset_bottom = 1222.0
+theme_override_colors/font_color = Color(0.114, 0.09, 0.149, 1)
+theme_override_fonts/font = ExtResource("black")
+theme_override_font_sizes/font_size = 52
+text = "剛剛真是千鈞一髮，不是嗎？"
+vertical_alignment = 1
+
+[node name="Next" type="TextureButton" parent="Clear"]
+layout_mode = 0
+offset_left = 2114.0
+offset_top = 1201.0
+offset_right = 2511.0
+offset_bottom = 1394.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("start")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Text" type="Label" parent="Clear/Next"]
+layout_mode = 0
+offset_left = -6.0
+offset_top = 0.0
+offset_right = 391.0
+offset_bottom = 193.0
+theme_override_colors/font_shadow_color = Color(0.69, 0.478, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 6
+theme_override_fonts/font = ExtResource("black")
+theme_override_font_sizes/font_size = 67
+text = "下一關"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="End" type="ColorRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 2560.0
+offset_bottom = 1440.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Box" type="VBoxContainer" parent="End"]
+layout_mode = 0
+offset_left = 480.0
+offset_top = 0.0
+offset_right = 2080.0
+offset_bottom = 1440.0
+theme_override_constants/separation = 26
+alignment = 1
+
+[node name="Title" type="Label" parent="End/Box"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("black")
+theme_override_font_sizes/font_size = 108
+text = "序章　完"
+horizontal_alignment = 1
+
+[node name="Sub" type="Label" parent="End/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.733, 0.733, 0.733, 1)
+theme_override_font_sizes/font_size = 48
+text = "「裂隙之境」・下一章即將開放"
+horizontal_alignment = 1
+
+[node name="Thanks" type="Label" parent="End/Box"]
+layout_mode = 2
+theme_override_constants/line_spacing = 12
+theme_override_font_sizes/font_size = 46
+text = "感謝您的試玩，歡迎填寫遊戲問卷，
+讓我更有開發的方向與動力！"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="End/Box"]
+layout_mode = 2
+theme_override_constants/separation = 36
+alignment = 1
+
+[node name="Survey" type="Button" parent="End/Box/Buttons"]
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1,1,1,1)
+theme_override_colors/font_hover_color = Color(1,1,1,1)
+theme_override_colors/font_pressed_color = Color(1,1,1,1)
+theme_override_fonts/font = ExtResource("black")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("purple")
+theme_override_styles/hover = SubResource("purple_hover")
+theme_override_styles/pressed = SubResource("purple")
+text = "填寫遊戲問卷"
+
+[node name="Home" type="Button" parent="End/Box/Buttons"]
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.078,0.078,0.078,1)
+theme_override_colors/font_hover_color = Color(0.078,0.078,0.078,1)
+theme_override_colors/font_pressed_color = Color(0.078,0.078,0.078,1)
+theme_override_fonts/font = ExtResource("black")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("gold")
+theme_override_styles/hover = SubResource("gold_hover")
+theme_override_styles/pressed = SubResource("gold")
+text = "回到主畫面"

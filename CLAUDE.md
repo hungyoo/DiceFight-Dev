@@ -55,11 +55,12 @@
 
 - Godot **4.8**、GDScript、相容模式（gl_compatibility）。設計解析度 2560×1440、視窗 1280×720、stretch=canvas_items。
 - `data/*.json`：卡片、角色、技能資料，由網頁版的 `data/*.js` 匯出，兩邊要一致。
+- `data/story.json`：序章劇本，由網頁版 `data/story.js` 轉出來。**改了劇本後重跑**：`godot --headless --path godot -s res://tests/tools/export_story.gd -- <story.js 完整路徑>`（加 `--check` 只比對）。劇情畫面在 `scenes/story/story.tscn`，程式在 `scripts/story/`。
 - `scripts/core/`：規則引擎，**跟網頁版 core/ 逐行對應、結果必須一致**
   - `game_data.gd`（自動載入 `GameData`）：讀 JSON、規則參數、TYPES
   - `battle.gd`（`Battle`）：戰鬥流程，phase 依序 CHOOSE → ROLLED → PLAY → BLOCK → RESOLVE → ROUND_END（或 GAME_OVER）
   - `fighter.gd`（`Fighter`）、`battle_ai.gd`（`BattleAI`）、`dice.gd`（`Dice`）
-- `scenes/main.tscn`：目前的起始畫面（環境測試）。`scenes/dev/battle_sim.tscn`：開發用的文字版規則試玩。
+- `scenes/main.tscn`：目前的起始畫面（環境測試）。`scenes/battle/battle.tscn`：戰鬥畫面（程式在 `scripts/battle/`）。`scenes/dev/battle_dev.tscn`：戰鬥測試（可選怪物、血量、技能，F1 收放測試選單）。`scenes/dev/battle_sim.tscn`：開發用的文字版規則試玩。
 - `art/`：從網頁版複製來的美術圖，**新圖兩邊都要放**。
 
 #### 測試
@@ -77,10 +78,10 @@
 |---|---|---|
 | 1 | 建立專案、環境測試畫面 | ✅ 完成 |
 | 2 | 遊戲資料、戰鬥規則、電腦 AI、規則比對測試、文字版試玩 | ✅ 完成 |
-| 3 | 戰鬥畫面：手牌、猜拳、出牌、結算、攻擊特效；主角技能「觀察」、輔助技能「洞悉」「預判」、魔王變身 | ⬜ 下一步 |
-| 4 | 劇情對話、對戰前畫面、勝利與通關畫面 | ⬜ |
-| 5 | 主畫面、存檔、音效、英文版（tr()）、卡牌與規則頁 | ⬜ |
-| 6 | 匯出 Windows 執行檔、試玩 | ⬜ |
+| 3 | 戰鬥畫面：手牌、猜拳、出牌、結算、攻擊特效；主角技能「觀察」、輔助技能「洞悉」「預判」、魔王變身 | ✅ 完成 |
+| 4 | 劇情對話、對戰前畫面、勝利與通關畫面 | ✅ 完成 |
+| 5 | 主畫面、存檔、音效、英文版（tr()）、卡牌與規則頁 | ⬜ 下一步 |
+| 6 | 匯出 Windows 執行檔（專案設定要打開 include_text_server_data，中文換行才不會讓標點跑到行首）、試玩 | ⬜ |
 
 刻意沒搬的：舊版四位角色輪流上場的換人規則（劇情模式只有赤羽一人出戰）。
 

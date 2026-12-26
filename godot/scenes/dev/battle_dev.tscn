@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dev/battle_dev.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/battle/battle.tscn" id="2"]
+
+[sub_resource type="StyleBoxFlat" id="p"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.08, 0.07, 0.11, 0.93)
+
+[node name="BattleDev" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+
+[node name="Battle" parent="." instance=ExtResource("2")]
+layout_mode = 1
+
+[node name="Panel" type="PanelContainer" parent="."]
+z_index = 3
+layout_mode = 0
+offset_left = 2030.0
+offset_top = 280.0
+offset_right = 2270.0
+offset_bottom = 650.0
+scale = Vector2(1.35, 1.35)
+theme_override_styles/panel = SubResource("p")
+
+[node name="Box" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Panel/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "測試選單（F1 收起）"
+
+[node name="Monster" type="OptionButton" parent="Panel/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+
+[node name="HeroHpText" type="Label" parent="Panel/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+
+[node name="HeroHp" type="HSlider" parent="Panel/Box"]
+layout_mode = 2
+min_value = 1.0
+
+[node name="MonsterHpText" type="Label" parent="Panel/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+
+[node name="MonsterHp" type="HSlider" parent="Panel/Box"]
+layout_mode = 2
+min_value = 1.0
+
+[node name="HandText" type="Label" parent="Panel/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+
+[node name="HandCount" type="HSlider" parent="Panel/Box"]
+layout_mode = 2
+max_value = 15.0
+value = 5.0
+
+[node name="Force" type="OptionButton" parent="Panel/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+
+[node name="Skills" type="GridContainer" parent="Panel/Box"]
+columns = 2
+layout_mode = 2
+
+[node name="Restart" type="Button" parent="Panel/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "重新開始"
+
+[node name="Fx" type="GridContainer" parent="Panel/Box"]
+layout_mode = 2
+columns = 2

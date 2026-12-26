@@ -30,3 +30,7 @@ renderer/rendering_method.mobile="gl_compatibility"
 [autoload]
 
 GameData="*res://scripts/core/game_data.gd"
+
+[gui]
+
+theme/custom_font="res://art/Font/NotoSansTC_Bold.tres"

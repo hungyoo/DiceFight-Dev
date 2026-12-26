@@ -1,0 +1,1893 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/battle_screen.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/battle/eye_icon.gd" id="eye"]
+[ext_resource type="FontVariation" path="res://art/Font/NotoSansTC_Black.tres" id="black"]
+[ext_resource type="Texture2D" path="res://art/UI/Story/Story_BG_Void.webp" id="bg"]
+[ext_resource type="Texture2D" path="res://art/Character/RedWind/RedWind_普通.webp" id="hero"]
+[ext_resource type="Texture2D" path="res://art/Character/RedWind/RedWind_頭像.webp" id="head"]
+[ext_resource type="Texture2D" path="res://art/Monster/Shade01/Shade01.webp" id="mon"]
+[ext_resource type="Texture2D" path="res://art/UI/Battle/Battle_Frame_Top.webp" id="Frame_Top"]
+[ext_resource type="Texture2D" path="res://art/UI/Battle/Battle_Frame_Bottom.webp" id="Frame_Bottom"]
+[ext_resource type="Texture2D" path="res://art/UI/Battle/Battle_Stance_Bracket.webp" id="Stance_Bracket"]
+[ext_resource type="Texture2D" path="res://art/UI/Battle/Battle_Skill_Hex.webp" id="Skill_Hex"]
+[ext_resource type="Texture2D" path="res://art/UI/Battle/Battle_Skill_Go.webp" id="Skill_Go"]
+[ext_resource type="Texture2D" path="res://art/UI/Battle/Battle_Budget_Frame.webp" id="Budget_Frame"]
+[ext_resource type="Texture2D" path="res://art/UI/Battle/Battle_Pile_Deck.webp" id="Pile_Deck"]
+[ext_resource type="Texture2D" path="res://art/UI/Battle/Battle_Pile_Discard.webp" id="Pile_Discard"]
+[ext_resource type="Texture2D" path="res://art/UI/Battle/Battle_Btn_Settings.webp" id="Btn_Settings"]
+[ext_resource type="Texture2D" path="res://art/UI/Battle/Battle_Btn_History.webp" id="Btn_History"]
+[ext_resource type="Texture2D" path="res://art/UI/Battle/Battle_Btn_Action.webp" id="Btn_Action"]
+[ext_resource type="Texture2D" path="res://art/UI/Battle/Battle_Btn_Clear.webp" id="Btn_Clear"]
+[ext_resource type="Texture2D" path="res://art/UI/Battle/Battle_Tag_Bonus.webp" id="Tag_Bonus"]
+
+[ext_resource type="Script" path="res://scripts/battle/hand_view.gd" id="hand"]
+[ext_resource type="Script" path="res://scripts/battle/card_info.gd" id="info"]
+
+[ext_resource type="Script" path="res://scripts/battle/skill_gauge.gd" id="gauge"]
+[ext_resource type="Script" path="res://scripts/battle/skill_panel.gd" id="skillpanel"]
+[ext_resource type="Script" path="res://scripts/battle/battle_panel.gd" id="panel"]
+[ext_resource type="Script" path="res://scripts/battle/attack_fx.gd" id="fx"]
+[ext_resource type="Script" path="res://scripts/battle/throw_view.gd" id="throw"]
+[ext_resource type="Texture2D" path="res://art/UI/Battle/Battle_Dice_1.webp" id="die"]
+[ext_resource type="Script" path="res://scripts/battle/rps_picker.gd" id="rps"]
+[ext_resource type="Script" path="res://scripts/battle/reveal_view.gd" id="reveal"]
+[ext_resource type="Texture2D" path="res://art/UI/Battle/Battle_RPS_Scissors.webp" id="rps_Scissors"]
+[ext_resource type="Texture2D" path="res://art/UI/Battle/Battle_Stance_Scissors.webp" id="st_Scissors"]
+[ext_resource type="Texture2D" path="res://art/UI/Battle/Battle_RPS_Paper.webp" id="rps_Paper"]
+[ext_resource type="Texture2D" path="res://art/UI/Battle/Battle_Stance_Paper.webp" id="st_Paper"]
+[ext_resource type="Texture2D" path="res://art/UI/Battle/Battle_RPS_Rock.webp" id="rps_Rock"]
+[ext_resource type="Texture2D" path="res://art/UI/Battle/Battle_Stance_Rock.webp" id="st_Rock"]
+[ext_resource type="Texture2D" path="res://art/UI/Battle/Battle_Tag_Attack.webp" id="tag_atk"]
+[ext_resource type="Texture2D" path="res://art/UI/Battle/Battle_Tag_Defend.webp" id="tag_def"]
+
+[sub_resource type="StyleBoxFlat" id="check"]
+bg_color = Color(1, 0.83, 0, 1)
+corner_radius_top_left = 34
+corner_radius_top_right = 34
+corner_radius_bottom_right = 34
+corner_radius_bottom_left = 34
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.08, 0.08, 0.08, 1)
+
+[sub_resource type="StyleBoxFlat" id="tag_a"]
+bg_color = Color(1, 0.83, 0, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.08, 0.08, 0.08, 1)
+
+[sub_resource type="StyleBoxFlat" id="tag_d"]
+bg_color = Color(0.78, 0.78, 0.78, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.08, 0.08, 0.08, 1)
+
+[sub_resource type="Gradient" id="rg"]
+offsets = PackedFloat32Array(0, 0.25, 0.75, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0.73, 0, 0, 0, 0.73, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="reveal_bg"]
+gradient = SubResource("rg")
+height = 8
+
+[sub_resource type="StyleBoxFlat" id="infobox"]
+content_margin_left = 30.0
+content_margin_top = 10.0
+content_margin_right = 30.0
+content_margin_bottom = 10.0
+bg_color = Color(0, 0, 0, 0.8)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="Gradient" id="g"]
+offsets = PackedFloat32Array(0.6, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0.67)
+
+[sub_resource type="GradientTexture2D" id="shade"]
+gradient = SubResource("g")
+width = 8
+height = 256
+fill_to = Vector2(0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="empty"]
+
+[sub_resource type="StyleBoxFlat" id="glow"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(1, 0.83, 0, 0.8)
+shadow_size = 32
+
+[sub_resource type="StyleBoxFlat" id="back"]
+bg_color = Color(0.05, 0.043, 0.063, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="popup"]
+content_margin_left = 42.0
+content_margin_top = 26.0
+content_margin_right = 42.0
+content_margin_bottom = 26.0
+bg_color = Color(0.08, 0.067, 0.11, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.725, 0.65, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="tip"]
+content_margin_left = 30.0
+content_margin_top = 21.0
+content_margin_right = 30.0
+content_margin_bottom = 21.0
+bg_color = Color(0.08, 0.067, 0.11, 0.96)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.725, 0.65, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="say"]
+content_margin_left = 28.0
+content_margin_top = 14.0
+content_margin_right = 28.0
+content_margin_bottom = 14.0
+bg_color = Color(0.165, 0.125, 0.21, 1)
+corner_radius_top_left = 36
+corner_radius_top_right = 36
+corner_radius_bottom_right = 36
+corner_radius_bottom_left = 36
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(1, 0.23, 0.36, 1)
+
+[sub_resource type="StyleBoxFlat" id="notes"]
+content_margin_left = 24.0
+content_margin_top = 8.0
+content_margin_right = 24.0
+content_margin_bottom = 8.0
+bg_color = Color(0.165, 0.125, 0.21, 0.85)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+
+[sub_resource type="StyleBoxFlat" id="cast"]
+content_margin_left = 54.0
+content_margin_top = 10.0
+content_margin_right = 54.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 0.83, 0, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="cast_hover"]
+content_margin_left = 54.0
+content_margin_top = 10.0
+content_margin_right = 54.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 0.9, 0.4, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="cast_off"]
+content_margin_left = 54.0
+content_margin_top = 10.0
+content_margin_right = 54.0
+content_margin_bottom = 10.0
+bg_color = Color(0.33, 0.33, 0.33, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="paper"]
+content_margin_left = 48.0
+content_margin_top = 36.0
+content_margin_right = 48.0
+content_margin_bottom = 36.0
+bg_color = Color(0.965, 0.957, 0.98, 1)
+corner_radius_top_left = 36
+corner_radius_top_right = 36
+corner_radius_bottom_right = 36
+corner_radius_bottom_left = 36
+
+[sub_resource type="StyleBoxFlat" id="pbtn"]
+content_margin_left = 40.0
+content_margin_top = 18.0
+content_margin_right = 40.0
+content_margin_bottom = 18.0
+bg_color = Color(0.165, 0.125, 0.21, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.725, 0.65, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="pbtn_hover"]
+content_margin_left = 40.0
+content_margin_top = 18.0
+content_margin_right = 40.0
+content_margin_bottom = 18.0
+bg_color = Color(0.26, 0.2, 0.34, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.725, 0.65, 1, 1)
+
+[node name="Battle" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("script")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 2560.0
+offset_bottom = 1440.0
+mouse_filter = 2
+texture = ExtResource("bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Shade" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 2560.0
+offset_bottom = 1440.0
+mouse_filter = 2
+texture = SubResource("shade")
+expand_mode = 1
+
+[node name="Hero" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 67.0
+offset_top = 288.0
+offset_right = 754.0
+offset_bottom = 1319.0
+mouse_filter = 2
+texture = ExtResource("hero")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Monster" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1365.0
+offset_top = 291.0
+offset_right = 2518.0
+offset_bottom = 1110.0
+mouse_filter = 2
+texture = ExtResource("mon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MonsterOld" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 1365.0
+offset_top = 291.0
+offset_right = 2518.0
+offset_bottom = 1110.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Bottom" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 2560.0
+offset_bottom = 1440.0
+mouse_filter = 2
+
+[node name="Frame" type="TextureRect" parent="Bottom"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 924.0
+offset_right = 2560.0
+offset_bottom = 1437.0
+mouse_filter = 2
+texture = ExtResource("Frame_Bottom")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Top" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 2560.0
+offset_bottom = 1440.0
+mouse_filter = 2
+
+[node name="HeroHead" type="ColorRect" parent="Top"]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 34.0
+offset_right = 256.0
+offset_bottom = 230.0
+mouse_filter = 2
+color = Color(0.114, 0.086, 0.149, 1)
+clip_contents = true
+
+[node name="Art" type="TextureRect" parent="Top/HeroHead"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 225.0
+offset_bottom = 196.0
+mouse_filter = 2
+texture = ExtResource("head")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MonsterHead" type="ColorRect" parent="Top"]
+layout_mode = 0
+offset_left = 2312.0
+offset_top = 52.0
+offset_right = 2538.0
+offset_bottom = 248.0
+mouse_filter = 2
+color = Color(0.114, 0.086, 0.149, 1)
+clip_contents = true
+
+[node name="Art" type="TextureRect" parent="Top/MonsterHead"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 226.0
+offset_bottom = 196.0
+mouse_filter = 2
+texture = ExtResource("mon")
+expand_mode = 1
+texture_filter = 4
+stretch_mode = 5
+
+[node name="HeroHp" type="ColorRect" parent="Top"]
+layout_mode = 0
+offset_left = 267.0
+offset_top = 126.0
+offset_right = 972.0
+offset_bottom = 182.0
+mouse_filter = 2
+color = Color(0.29, 0.137, 0.4, 1)
+
+[node name="Fill" type="ColorRect" parent="Top/HeroHp"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 705.0
+offset_bottom = 56.0
+mouse_filter = 2
+color = Color(0.608, 0.137, 0.208, 1)
+
+[node name="MonsterHp" type="ColorRect" parent="Top"]
+layout_mode = 0
+offset_left = 1575.0
+offset_top = 126.0
+offset_right = 2300.0
+offset_bottom = 182.0
+mouse_filter = 2
+color = Color(0.29, 0.137, 0.4, 1)
+
+[node name="Fill" type="ColorRect" parent="Top/MonsterHp"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 725.0
+offset_bottom = 56.0
+mouse_filter = 2
+color = Color(0.02, 0.588, 0.878, 1)
+
+[node name="Frame" type="TextureRect" parent="Top"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 2560.0
+offset_bottom = 276.0
+mouse_filter = 2
+texture = ExtResource("Frame_Top")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="HeroHpText" type="Label" parent="Top"]
+layout_mode = 0
+offset_left = 394.0
+offset_top = 126.0
+offset_right = 694.0
+offset_bottom = 182.0
+theme_override_font_sizes/font_size = 32
+text = "50/50"
+horizontal_alignment = 0
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("black")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 10
+
+[node name="MonsterHpText" type="Label" parent="Top"]
+layout_mode = 0
+offset_left = 1870.0
+offset_top = 126.0
+offset_right = 2170.0
+offset_bottom = 182.0
+theme_override_font_sizes/font_size = 32
+text = "20/20"
+horizontal_alignment = 2
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("black")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 10
+
+[node name="Skill" type="Control" parent="Top"]
+layout_mode = 0
+offset_right = 2560.0
+offset_bottom = 400.0
+mouse_filter = 2
+script = ExtResource("gauge")
+
+[node name="GaugeCover" type="ColorRect" parent="Top/Skill"]
+layout_mode = 0
+offset_left = 590.0
+offset_top = 211.0
+offset_right = 1006.0
+offset_bottom = 223.0
+mouse_filter = 2
+visible = false
+color = Color(0.078, 0.067, 0.094, 1)
+
+[node name="HeroName" type="Label" parent="Top"]
+layout_mode = 0
+offset_left = 272.0
+offset_top = 44.0
+offset_right = 732.0
+offset_bottom = 110.0
+theme_override_font_sizes/font_size = 40
+text = "赤羽"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="MonsterName" type="Label" parent="Top"]
+layout_mode = 0
+offset_left = 1835.0
+offset_top = 44.0
+offset_right = 2295.0
+offset_bottom = 110.0
+theme_override_font_sizes/font_size = 40
+text = "黑雲魔物"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="HeroAtk" type="Label" parent="Top"]
+layout_mode = 0
+offset_left = 812.0
+offset_top = 40.0
+offset_right = 884.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 36
+text = "05"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HeroDef" type="Label" parent="Top"]
+layout_mode = 0
+offset_left = 916.0
+offset_top = 40.0
+offset_right = 988.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 36
+text = "05"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MonsterAtk" type="Label" parent="Top"]
+layout_mode = 0
+offset_left = 1648.0
+offset_top = 42.0
+offset_right = 1720.0
+offset_bottom = 102.0
+theme_override_font_sizes/font_size = 36
+text = "02"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MonsterDef" type="Label" parent="Top"]
+layout_mode = 0
+offset_left = 1753.0
+offset_top = 42.0
+offset_right = 1825.0
+offset_bottom = 102.0
+theme_override_font_sizes/font_size = 36
+text = "01"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HeroTrait" type="Button" parent="Top"]
+layout_mode = 0
+offset_left = 262.0
+offset_top = 208.0
+offset_right = 452.0
+offset_bottom = 262.0
+theme_override_font_sizes/font_size = 36
+flat = true
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.83, 0, 1)
+theme_override_styles/pressed = SubResource("empty")
+theme_override_styles/hover = SubResource("empty")
+theme_override_styles/normal = SubResource("empty")
+text = "豪腕"
+alignment = 0
+focus_mode = 0
+
+[node name="MonsterTrait" type="Button" parent="Top"]
+layout_mode = 0
+offset_left = 1995.0
+offset_top = 210.0
+offset_right = 2295.0
+offset_bottom = 264.0
+theme_override_font_sizes/font_size = 36
+flat = true
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 0.83, 0, 1)
+theme_override_styles/pressed = SubResource("empty")
+theme_override_styles/hover = SubResource("empty")
+theme_override_styles/normal = SubResource("empty")
+text = "堅定"
+alignment = 2
+focus_mode = 0
+
+[node name="Skills" type="Control" parent="Top"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 282.0
+offset_right = 265.0
+offset_bottom = 585.0
+mouse_filter = 2
+
+[node name="SkillGo" type="TextureRect" parent="Top/Skill"]
+layout_mode = 0
+offset_left = 610.0
+offset_top = 192.0
+offset_right = 1011.0
+offset_bottom = 305.0
+mouse_filter = 2
+texture = ExtResource("Skill_Go")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="SkillButton" type="TextureButton" parent="Top/Skill"]
+layout_mode = 0
+offset_left = 450.0
+offset_top = 195.0
+offset_right = 631.0
+offset_bottom = 324.0
+texture_normal = ExtResource("Skill_Hex")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Icon" type="Control" parent="Top/Skill/SkillButton"]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 27.0
+offset_right = 130.0
+offset_bottom = 102.0
+mouse_filter = 2
+script = ExtResource("eye")
+
+[node name="RoundLabel" type="Label" parent="Top"]
+layout_mode = 0
+offset_left = 1196.0
+offset_top = 39.0
+offset_right = 1366.0
+offset_bottom = 73.0
+theme_override_font_sizes/font_size = 22
+text = "ROUND"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("black")
+theme_override_colors/font_color = Color(0.08, 0.08, 0.08, 1)
+
+[node name="Round" type="Label" parent="Top"]
+layout_mode = 0
+offset_left = 1196.0
+offset_top = 54.0
+offset_right = 1366.0
+offset_bottom = 134.0
+theme_override_font_sizes/font_size = 52
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("black")
+theme_override_colors/font_color = Color(0.08, 0.08, 0.08, 1)
+
+[node name="BracketL" type="TextureRect" parent="Top"]
+layout_mode = 0
+offset_left = 1199.0
+offset_top = 128.0
+offset_right = 1276.0
+offset_bottom = 205.0
+mouse_filter = 2
+texture = ExtResource("Stance_Bracket")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="BracketR" type="TextureRect" parent="Top"]
+layout_mode = 0
+offset_left = 1283.0
+offset_top = 132.0
+offset_right = 1360.0
+offset_bottom = 209.0
+mouse_filter = 2
+texture = ExtResource("Stance_Bracket")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="HeroDie" type="Label" parent="Top"]
+layout_mode = 0
+offset_left = 1199.0
+offset_top = 112.0
+offset_right = 1265.0
+offset_bottom = 208.0
+theme_override_font_sizes/font_size = 64
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.08, 0.08, 0.08, 1)
+
+[node name="MonsterDie" type="Label" parent="Top"]
+layout_mode = 0
+offset_left = 1283.0
+offset_top = 116.0
+offset_right = 1349.0
+offset_bottom = 212.0
+theme_override_font_sizes/font_size = 64
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_colors/font_color = Color(0.08, 0.08, 0.08, 1)
+
+[node name="Settings" type="TextureButton" parent="Top"]
+layout_mode = 0
+offset_left = 2376.0
+offset_top = 311.0
+offset_right = 2529.0
+offset_bottom = 418.0
+texture_normal = ExtResource("Btn_Settings")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="History" type="TextureButton" parent="Top"]
+layout_mode = 0
+offset_left = 2377.0
+offset_top = 425.0
+offset_right = 2530.0
+offset_bottom = 532.0
+texture_normal = ExtResource("Btn_History")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Bonus" type="TextureRect" parent="Bottom"]
+z_index = 1
+layout_mode = 0
+offset_left = 43.0
+offset_top = 1036.0
+offset_right = 280.0
+offset_bottom = 1147.0
+mouse_filter = 2
+texture = ExtResource("Tag_Bonus")
+expand_mode = 1
+stretch_mode = 0
+visible = false
+
+[node name="Text" type="Label" parent="Bottom/Bonus"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 237.0
+offset_bottom = 111.0
+theme_override_font_sizes/font_size = 48
+text = "+1"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("black")
+
+[node name="Budget" type="TextureRect" parent="Bottom"]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 1098.0
+offset_right = 449.0
+offset_bottom = 1253.0
+mouse_filter = 2
+texture = ExtResource("Budget_Frame")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Text" type="Label" parent="Bottom/Budget"]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 14.0
+offset_right = 352.0
+offset_bottom = 125.0
+theme_override_font_sizes/font_size = 60
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Deck" type="TextureRect" parent="Bottom"]
+layout_mode = 0
+offset_left = 37.0
+offset_top = 1277.0
+offset_right = 230.0
+offset_bottom = 1378.0
+mouse_filter = 2
+texture = ExtResource("Pile_Deck")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Text" type="Label" parent="Bottom/Deck"]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 5.0
+offset_right = 188.0
+offset_bottom = 95.0
+theme_override_font_sizes/font_size = 36
+text = "25"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Discard" type="TextureRect" parent="Bottom"]
+layout_mode = 0
+offset_left = 229.0
+offset_top = 1247.0
+offset_right = 422.0
+offset_bottom = 1350.0
+mouse_filter = 2
+texture = ExtResource("Pile_Discard")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Text" type="Label" parent="Bottom/Discard"]
+layout_mode = 0
+offset_left = 85.0
+offset_top = 4.0
+offset_right = 180.0
+offset_bottom = 97.0
+theme_override_font_sizes/font_size = 36
+text = "00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Action" type="TextureButton" parent="Bottom"]
+layout_mode = 0
+offset_left = 2165.0
+offset_top = 1043.0
+offset_right = 2556.0
+offset_bottom = 1224.0
+texture_normal = ExtResource("Btn_Action")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Text" type="Label" parent="Bottom/Action"]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 25.0
+offset_right = 360.0
+offset_bottom = 152.0
+theme_override_font_sizes/font_size = 60
+text = "出拳"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Clear" type="TextureButton" parent="Bottom"]
+layout_mode = 0
+offset_left = 2262.0
+offset_top = 1235.0
+offset_right = 2513.0
+offset_bottom = 1356.0
+texture_normal = ExtResource("Btn_Clear")
+ignore_texture_size = true
+stretch_mode = 0
+visible = false
+
+[node name="Text" type="Label" parent="Bottom/Clear"]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 0.0
+offset_right = 251.0
+offset_bottom = 121.0
+theme_override_font_sizes/font_size = 48
+text = "清除"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Hand" type="Control" parent="."]
+layout_mode = 0
+offset_left = 485.0
+offset_top = 860.0
+offset_right = 2105.0
+offset_bottom = 1422.0
+script = ExtResource("hand")
+
+[node name="CardInfo" type="PanelContainer" parent="."]
+z_index = 2
+visible = false
+layout_mode = 0
+offset_left = 394.0
+offset_top = 826.0
+offset_right = 2196.0
+offset_bottom = 900.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("infobox")
+script = ExtResource("info")
+
+[node name="Text" type="RichTextLabel" parent="CardInfo"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 34
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HeroStance" type="TextureRect" parent="Top"]
+layout_mode = 0
+offset_left = 1038.0
+offset_top = 43.0
+offset_right = 1207.0
+offset_bottom = 212.0
+mouse_filter = 2
+texture = ExtResource("st_Scissors")
+expand_mode = 1
+stretch_mode = 0
+visible = false
+
+[node name="MonsterStance" type="TextureRect" parent="Top"]
+layout_mode = 0
+offset_left = 1350.0
+offset_top = 39.0
+offset_right = 1519.0
+offset_bottom = 208.0
+mouse_filter = 2
+texture = ExtResource("st_Rock")
+expand_mode = 1
+stretch_mode = 0
+visible = false
+
+[node name="HeroTag" type="TextureRect" parent="Top"]
+layout_mode = 0
+offset_left = 1013.0
+offset_top = 211.0
+offset_right = 1283.0
+offset_bottom = 292.0
+mouse_filter = 2
+texture = ExtResource("tag_atk")
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="MonsterTag" type="TextureRect" parent="Top"]
+layout_mode = 0
+offset_left = 1281.0
+offset_top = 210.0
+offset_right = 1551.0
+offset_bottom = 291.0
+mouse_filter = 2
+texture = ExtResource("tag_def")
+expand_mode = 1
+stretch_mode = 5
+visible = false
+
+[node name="Rps" type="Control" parent="."]
+layout_mode = 0
+offset_left = 822.0
+offset_top = 1010.0
+offset_right = 1769.0
+offset_bottom = 1398.0
+mouse_filter = 2
+script = ExtResource("rps")
+
+[node name="atk" type="Button" parent="Rps"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 279.0
+offset_bottom = 388.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+theme_override_styles/normal = SubResource("empty")
+theme_override_styles/disabled = SubResource("empty")
+theme_override_styles/hover = SubResource("empty")
+theme_override_styles/pressed = SubResource("empty")
+
+[node name="Face" type="Control" parent="Rps/atk"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 279.0
+offset_bottom = 388.0
+mouse_filter = 2
+
+[node name="Shadow" type="Panel" parent="Rps/atk/Face"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 275.0
+offset_bottom = 384.0
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="Rps/atk/Face"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 279.0
+offset_bottom = 388.0
+mouse_filter = 2
+texture = ExtResource("rps_Scissors")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Check" type="Label" parent="Rps/atk/Face"]
+layout_mode = 0
+offset_left = 238.0
+offset_top = -27.0
+offset_right = 306.0
+offset_bottom = 41.0
+visible = false
+theme_override_colors/font_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_fonts/font = ExtResource("black")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("check")
+text = "✓"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="grb" type="Button" parent="Rps"]
+layout_mode = 0
+offset_left = 334.0
+offset_top = 0.0
+offset_right = 613.0
+offset_bottom = 388.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+theme_override_styles/normal = SubResource("empty")
+theme_override_styles/disabled = SubResource("empty")
+theme_override_styles/hover = SubResource("empty")
+theme_override_styles/pressed = SubResource("empty")
+
+[node name="Face" type="Control" parent="Rps/grb"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 279.0
+offset_bottom = 388.0
+mouse_filter = 2
+
+[node name="Shadow" type="Panel" parent="Rps/grb/Face"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 275.0
+offset_bottom = 384.0
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="Rps/grb/Face"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 279.0
+offset_bottom = 388.0
+mouse_filter = 2
+texture = ExtResource("rps_Paper")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Check" type="Label" parent="Rps/grb/Face"]
+layout_mode = 0
+offset_left = 238.0
+offset_top = -27.0
+offset_right = 306.0
+offset_bottom = 41.0
+visible = false
+theme_override_colors/font_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_fonts/font = ExtResource("black")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("check")
+text = "✓"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="def" type="Button" parent="Rps"]
+layout_mode = 0
+offset_left = 668.0
+offset_top = 0.0
+offset_right = 947.0
+offset_bottom = 388.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+theme_override_styles/normal = SubResource("empty")
+theme_override_styles/disabled = SubResource("empty")
+theme_override_styles/hover = SubResource("empty")
+theme_override_styles/pressed = SubResource("empty")
+
+[node name="Face" type="Control" parent="Rps/def"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 279.0
+offset_bottom = 388.0
+mouse_filter = 2
+
+[node name="Shadow" type="Panel" parent="Rps/def/Face"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 275.0
+offset_bottom = 384.0
+mouse_filter = 2
+
+[node name="Art" type="TextureRect" parent="Rps/def/Face"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 279.0
+offset_bottom = 388.0
+mouse_filter = 2
+texture = ExtResource("rps_Rock")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Check" type="Label" parent="Rps/def/Face"]
+layout_mode = 0
+offset_left = 238.0
+offset_top = -27.0
+offset_right = 306.0
+offset_bottom = 41.0
+visible = false
+theme_override_colors/font_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_fonts/font = ExtResource("black")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("check")
+text = "✓"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Center" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 480.0
+offset_top = 302.0
+offset_right = 2080.0
+offset_bottom = 498.0
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="SkillPanel" type="PanelContainer" parent="Center"]
+z_index = 4
+visible = false
+custom_minimum_size = Vector2(1031, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("popup")
+script = ExtResource("skillpanel")
+
+[node name="Box" type="VBoxContainer" parent="Center/SkillPanel"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Center/SkillPanel/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.83, 0, 1)
+theme_override_font_sizes/font_size = 52
+
+[node name="Text" type="RichTextLabel" parent="Center/SkillPanel/Box"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 42
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="Foot" type="HBoxContainer" parent="Center/SkillPanel/Box"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Note" type="Label" parent="Center/SkillPanel/Box/Foot"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.725, 0.65, 1, 1)
+theme_override_font_sizes/font_size = 36
+
+[node name="Cast" type="Button" parent="Center/SkillPanel/Box/Foot"]
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_fonts/font = ExtResource("black")
+theme_override_font_sizes/font_size = 46
+theme_override_colors/font_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_colors/font_hover_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_colors/font_pressed_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_colors/font_disabled_color = Color(0.6, 0.6, 0.6, 1)
+theme_override_styles/normal = SubResource("cast")
+theme_override_styles/hover = SubResource("cast_hover")
+theme_override_styles/pressed = SubResource("cast")
+theme_override_styles/disabled = SubResource("cast_off")
+text = "發動"
+
+[node name="Left" type="Label" parent="Center/SkillPanel/Box/Foot"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.83, 0, 1)
+theme_override_font_sizes/font_size = 42
+
+[node name="Say" type="PanelContainer" parent="Center"]
+visible = false
+custom_minimum_size = Vector2(1153, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("say")
+
+[node name="Row" type="HBoxContainer" parent="Center/Say"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 28
+
+[node name="Face" type="TextureRect" parent="Center/Say/Row"]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("head")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="RichTextLabel" parent="Center/Say/Row"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 34
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="Notes" type="PanelContainer" parent="Center"]
+visible = false
+custom_minimum_size = Vector2(1153, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("notes")
+
+[node name="Text" type="RichTextLabel" parent="Center/Notes"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 34
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+theme_override_colors/default_color = Color(0.9, 0.863, 1, 1)
+horizontal_alignment = 1
+
+[node name="Msg" type="Label" parent="Center"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sub" type="RichTextLabel" parent="Center"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 40
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 12
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="Warn" type="Label" parent="Center"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.55, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 36
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Reveal" type="Control" parent="."]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 300.0
+offset_right = 2432.0
+offset_bottom = 760.0
+visible = false
+mouse_filter = 2
+script = ExtResource("reveal")
+
+[node name="Bg" type="TextureRect" parent="Reveal"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 2304.0
+offset_bottom = 460.0
+mouse_filter = 2
+texture = SubResource("reveal_bg")
+expand_mode = 1
+
+[node name="Left" type="Control" parent="Reveal"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1086.0
+offset_bottom = 400.0
+mouse_filter = 2
+
+[node name="Title" type="RichTextLabel" parent="Reveal/Left"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 12.0
+offset_right = 1086.0
+offset_bottom = 82.0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 44
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 12
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+horizontal_alignment = 2
+
+[node name="Cards" type="HBoxContainer" parent="Reveal/Left"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 88.0
+offset_right = 1086.0
+offset_bottom = 315.0
+mouse_filter = 2
+alignment = 2
+
+[node name="None" type="Label" parent="Reveal/Left"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 88.0
+offset_right = 1086.0
+offset_bottom = 315.0
+theme_override_font_sizes/font_size = 38
+theme_override_colors/font_color = Color(0.67, 0.67, 0.67, 1)
+text = "沒有出牌"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Atk" type="Label" parent="Reveal/Left"]
+layout_mode = 0
+offset_left = 936.0
+offset_top = 330.0
+offset_right = 1086.0
+offset_bottom = 386.0
+theme_override_colors/font_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_fonts/font = ExtResource("black")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("tag_a")
+text = "攻擊方"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Def" type="Label" parent="Reveal/Left"]
+layout_mode = 0
+offset_left = 936.0
+offset_top = 330.0
+offset_right = 1086.0
+offset_bottom = 386.0
+theme_override_colors/font_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_fonts/font = ExtResource("black")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("tag_d")
+text = "防守方"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Right" type="Control" parent="Reveal"]
+layout_mode = 0
+offset_left = 1218.0
+offset_top = 0.0
+offset_right = 2304.0
+offset_bottom = 400.0
+mouse_filter = 2
+
+[node name="Title" type="RichTextLabel" parent="Reveal/Right"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 12.0
+offset_right = 1086.0
+offset_bottom = 82.0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 44
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 12
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+horizontal_alignment = 0
+
+[node name="Cards" type="HBoxContainer" parent="Reveal/Right"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 88.0
+offset_right = 1086.0
+offset_bottom = 315.0
+mouse_filter = 2
+alignment = 0
+
+[node name="None" type="Label" parent="Reveal/Right"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 88.0
+offset_right = 1086.0
+offset_bottom = 315.0
+theme_override_font_sizes/font_size = 38
+theme_override_colors/font_color = Color(0.67, 0.67, 0.67, 1)
+text = "沒有出牌"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Atk" type="Label" parent="Reveal/Right"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 330.0
+offset_right = 150.0
+offset_bottom = 386.0
+theme_override_colors/font_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_fonts/font = ExtResource("black")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("tag_a")
+text = "攻擊方"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Def" type="Label" parent="Reveal/Right"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 330.0
+offset_right = 150.0
+offset_bottom = 386.0
+theme_override_colors/font_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_fonts/font = ExtResource("black")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/normal = SubResource("tag_d")
+text = "防守方"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Vs" type="Label" parent="Reveal"]
+layout_mode = 0
+offset_left = 1086.0
+offset_top = 160.0
+offset_right = 1218.0
+offset_bottom = 240.0
+theme_override_colors/font_color = Color(1, 0.83, 0, 1)
+theme_override_fonts/font = ExtResource("black")
+text = "VS"
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 52
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sub" type="RichTextLabel" parent="Reveal"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 394.0
+offset_right = 2304.0
+offset_bottom = 454.0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 38
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 12
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="Throw" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 2560.0
+offset_bottom = 1440.0
+visible = false
+mouse_filter = 2
+script = ExtResource("throw")
+
+[node name="CardL" type="Control" parent="Throw"]
+layout_mode = 0
+offset_left = 834.0
+offset_top = 364.0
+offset_right = 1046.0
+offset_bottom = 661.0
+mouse_filter = 2
+
+[node name="Glow" type="Panel" parent="Throw/CardL"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 209.0
+offset_bottom = 294.0
+visible = false
+mouse_filter = 2
+theme_override_styles/panel = SubResource("glow")
+
+[node name="Face" type="TextureRect" parent="Throw/CardL"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 212.0
+offset_bottom = 297.0
+mouse_filter = 2
+texture = ExtResource("rps_Scissors")
+expand_mode = 1
+stretch_mode = 0
+texture_filter = 4
+
+[node name="Back" type="Label" parent="Throw/CardL"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 212.0
+offset_bottom = 297.0
+visible = false
+theme_override_styles/normal = SubResource("back")
+theme_override_fonts/font = ExtResource("black")
+theme_override_font_sizes/font_size = 85
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CardR" type="Control" parent="Throw"]
+layout_mode = 0
+offset_left = 1514.0
+offset_top = 364.0
+offset_right = 1726.0
+offset_bottom = 661.0
+mouse_filter = 2
+
+[node name="Glow" type="Panel" parent="Throw/CardR"]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 209.0
+offset_bottom = 294.0
+visible = false
+mouse_filter = 2
+theme_override_styles/panel = SubResource("glow")
+
+[node name="Face" type="TextureRect" parent="Throw/CardR"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 212.0
+offset_bottom = 297.0
+mouse_filter = 2
+texture = ExtResource("rps_Rock")
+expand_mode = 1
+stretch_mode = 0
+texture_filter = 4
+
+[node name="Back" type="Label" parent="Throw/CardR"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 212.0
+offset_bottom = 297.0
+visible = false
+theme_override_styles/normal = SubResource("back")
+theme_override_fonts/font = ExtResource("black")
+theme_override_font_sizes/font_size = 85
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DieL" type="TextureRect" parent="Throw"]
+layout_mode = 0
+offset_left = 1076.0
+offset_top = 442.0
+offset_right = 1216.0
+offset_bottom = 582.0
+mouse_filter = 2
+texture = ExtResource("die")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DieR" type="TextureRect" parent="Throw"]
+layout_mode = 0
+offset_left = 1344.0
+offset_top = 442.0
+offset_right = 1484.0
+offset_bottom = 582.0
+mouse_filter = 2
+texture = ExtResource("die")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RerollL" type="Control" parent="Throw"]
+layout_mode = 0
+offset_left = 1088.0
+offset_top = 396.0
+offset_right = 1204.0
+offset_bottom = 638.0
+visible = false
+mouse_filter = 2
+
+[node name="A" type="TextureRect" parent="Throw/RerollL"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 116.0
+offset_bottom = 116.0
+mouse_filter = 2
+texture = ExtResource("die")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="B" type="TextureRect" parent="Throw/RerollL"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 126.0
+offset_right = 116.0
+offset_bottom = 242.0
+mouse_filter = 2
+texture = ExtResource("die")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="Throw/RerollL"]
+layout_mode = 0
+offset_left = -42.0
+offset_top = -52.0
+offset_right = 158.0
+offset_bottom = -4.0
+theme_override_colors/font_color = Color(1, 0.83, 0, 1)
+theme_override_fonts/font = ExtResource("black")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 32
+text = "重擲"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RerollR" type="Control" parent="Throw"]
+layout_mode = 0
+offset_left = 1356.0
+offset_top = 396.0
+offset_right = 1472.0
+offset_bottom = 638.0
+visible = false
+mouse_filter = 2
+
+[node name="A" type="TextureRect" parent="Throw/RerollR"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 116.0
+offset_bottom = 116.0
+mouse_filter = 2
+texture = ExtResource("die")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="B" type="TextureRect" parent="Throw/RerollR"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 126.0
+offset_right = 116.0
+offset_bottom = 242.0
+mouse_filter = 2
+texture = ExtResource("die")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Text" type="Label" parent="Throw/RerollR"]
+layout_mode = 0
+offset_left = -42.0
+offset_top = -52.0
+offset_right = 158.0
+offset_bottom = -4.0
+theme_override_colors/font_color = Color(1, 0.83, 0, 1)
+theme_override_fonts/font = ExtResource("black")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 32
+text = "重擲"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Vs" type="Label" parent="Throw"]
+layout_mode = 0
+offset_left = 1230.0
+offset_top = 472.0
+offset_right = 1330.0
+offset_bottom = 552.0
+theme_override_colors/font_color = Color(1, 0.83, 0, 1)
+theme_override_fonts/font = ExtResource("black")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 50
+text = "VS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Msg" type="Label" parent="Throw"]
+layout_mode = 0
+offset_left = 480.0
+offset_top = 690.0
+offset_right = 2080.0
+offset_bottom = 790.0
+theme_override_colors/font_color = Color(1, 0.83, 0, 1)
+theme_override_fonts/font = ExtResource("black")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 68
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HeroPop" type="Label" parent="Top"]
+layout_mode = 0
+offset_left = 728.0
+offset_top = 90.0
+offset_right = 928.0
+offset_bottom = 200.0
+visible = false
+theme_override_colors/font_color = Color(1, 0.3, 0.37, 1)
+theme_override_fonts/font = ExtResource("black")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 18
+theme_override_font_sizes/font_size = 79
+text = "-5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MonsterPop" type="Label" parent="Top"]
+layout_mode = 0
+offset_left = 1632.0
+offset_top = 90.0
+offset_right = 1832.0
+offset_bottom = 200.0
+visible = false
+theme_override_colors/font_color = Color(1, 0.3, 0.37, 1)
+theme_override_fonts/font = ExtResource("black")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 18
+theme_override_font_sizes/font_size = 79
+text = "-5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AttackFx" type="Control" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 2560.0
+offset_bottom = 1440.0
+mouse_filter = 2
+script = ExtResource("fx")
+
+[node name="OnMonster" type="TextureRect" parent="AttackFx"]
+layout_mode = 0
+offset_left = 1553.0
+offset_top = 188.0
+offset_right = 2324.0
+offset_bottom = 1219.0
+visible = false
+mouse_filter = 2
+expand_mode = 1
+
+[node name="OnHero" type="TextureRect" parent="AttackFx"]
+layout_mode = 0
+offset_left = 91.0
+offset_top = 288.0
+offset_right = 862.0
+offset_bottom = 1319.0
+visible = false
+mouse_filter = 2
+expand_mode = 1
+flip_h = true
+
+[node name="Ko" type="Label" parent="."]
+layout_mode = 0
+offset_left = 480.0
+offset_top = 520.0
+offset_right = 2080.0
+offset_bottom = 880.0
+visible = false
+theme_override_colors/font_color = Color(1, 0.83, 0, 1)
+theme_override_fonts/font = ExtResource("black")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 40
+theme_override_font_sizes/font_size = 255
+text = "敗北"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tip" type="PanelContainer" parent="."]
+z_index = 4
+visible = false
+custom_minimum_size = Vector2(698, 0)
+layout_mode = 0
+offset_right = 698.0
+offset_bottom = 60.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("tip")
+
+[node name="Text" type="RichTextLabel" parent="Tip"]
+custom_minimum_size = Vector2(626, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 36
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="Panel" type="Control" parent="."]
+z_index = 10
+visible = false
+layout_mode = 0
+offset_right = 2560.0
+offset_bottom = 1440.0
+script = ExtResource("panel")
+
+[node name="Bg" type="ColorRect" parent="Panel"]
+layout_mode = 0
+offset_right = 2560.0
+offset_bottom = 1440.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.73)
+
+[node name="Menu" type="PanelContainer" parent="Panel"]
+layout_mode = 0
+offset_left = 780.0
+offset_top = 510.0
+offset_right = 1780.0
+offset_bottom = 520.0
+theme_override_styles/panel = SubResource("paper")
+
+[node name="Box" type="VBoxContainer" parent="Panel/Menu"]
+layout_mode = 2
+theme_override_constants/separation = 36
+
+[node name="Title" type="Label" parent="Panel/Menu/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_font_sizes/font_size = 60
+text = "選單"
+horizontal_alignment = 1
+
+[node name="Resume" type="Button" parent="Panel/Menu/Box"]
+layout_mode = 2
+text = "繼續戰鬥"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 46
+theme_override_styles/normal = SubResource("pbtn")
+theme_override_styles/hover = SubResource("pbtn_hover")
+theme_override_styles/pressed = SubResource("pbtn")
+
+[node name="Quit" type="Button" parent="Panel/Menu/Box"]
+layout_mode = 2
+text = "放棄戰鬥，回到主畫面"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 46
+theme_override_styles/normal = SubResource("pbtn")
+theme_override_styles/hover = SubResource("pbtn_hover")
+theme_override_styles/pressed = SubResource("pbtn")
+
+[node name="History" type="PanelContainer" parent="Panel"]
+layout_mode = 0
+offset_left = 230.0
+offset_top = 130.0
+offset_right = 2330.0
+offset_bottom = 1310.0
+theme_override_styles/panel = SubResource("paper")
+
+[node name="Box" type="VBoxContainer" parent="Panel/History"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Head" type="HBoxContainer" parent="Panel/History/Box"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/History/Box/Head"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_font_sizes/font_size = 60
+text = "戰鬥歷程"
+
+[node name="Close" type="Button" parent="Panel/History/Box/Head"]
+layout_mode = 2
+text = "關閉"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("pbtn")
+theme_override_styles/hover = SubResource("pbtn_hover")
+theme_override_styles/pressed = SubResource("pbtn")
+
+[node name="Note" type="Label" parent="Panel/History/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.33, 0.33, 1)
+theme_override_font_sizes/font_size = 32
+
+[node name="Strip" type="ScrollContainer" parent="Panel/History/Box"]
+custom_minimum_size = Vector2(0, 306)
+layout_mode = 2
+vertical_scroll_mode = 0
+
+[node name="Row" type="HBoxContainer" parent="Panel/History/Box/Strip"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Log" type="ScrollContainer" parent="Panel/History/Box"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Rows" type="VBoxContainer" parent="Panel/History/Box/Log"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
