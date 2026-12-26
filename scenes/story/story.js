@@ -121,7 +121,7 @@ function clearHTML(m){const bg=storyBgUrl(),V='art/UI/Story/';
   <button class="vsgo wgo" data-act="stWin" style="${VQ(2114,1201,397,193)}"><span>下一關</span></button>
   </div>`;}
 function storyOverlayHTML(){
-  const w=G.winner===0,m=CHAR[story.fight],boss=m.cls==='魔王';
+  const w=G.winner===0,m=CHAR[story.fight],boss=m.id==='m_lord'; /* 用編號判斷：角色類別的文字在英文版會被翻譯 */
   const reveal=`<p class="reveal">${esc(m.name)}${TL('的習性：','\'s habit: ')}${esc(m.desc)}</p>`;
   if(!w)return `<div class="ovbox">${monsterArt(m.id,true)}<h2>戰鬥失敗</h2><p>${TL(`赤羽倒在了${esc(m.name)}面前。`,`Red Wing fell before the ${esc(m.name)}.`)}</p>${reveal}<div class="row" style="justify-content:center"><button class="pri" data-act="stRetry">再挑戰一次</button><button data-act="stHub">回到主畫面</button></div></div>`;
   const heal=Math.min(STORY_HP,G.P[0].hp+STORY_HEAL);
