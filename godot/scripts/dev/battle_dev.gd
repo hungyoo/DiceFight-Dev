@@ -25,7 +25,7 @@ func _ready() -> void:
 		c.add_theme_color_override("checkbox_unchecked_color", Color.WHITE)
 		c.toggled.connect(func(_on): restart())
 		skill_box.add_child(c)
-	battle.quit_pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/main.tscn"))
+	battle.quit_pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/hub/hub.tscn"))
 	hero_hp.max_value = GameData.STORY_HP
 	hero_hp.set_value_no_signal(GameData.STORY_HP)
 	monster.item_selected.connect(func(_i): _pick_monster())

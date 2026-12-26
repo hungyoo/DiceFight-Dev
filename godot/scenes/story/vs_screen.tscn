@@ -154,6 +154,7 @@ scroll_active = false
 autowrap_mode = 0
 
 [node name="HeroDesc" type="RichTextLabel" parent="."]
+texture_filter = 4
 layout_mode = 0
 offset_left = 372.0
 offset_top = 1062.0
@@ -168,6 +169,7 @@ scroll_active = false
 autowrap_mode = 3
 
 [node name="MonsterDesc" type="RichTextLabel" parent="."]
+texture_filter = 4
 layout_mode = 0
 offset_left = 1717.0
 offset_top = 1062.0

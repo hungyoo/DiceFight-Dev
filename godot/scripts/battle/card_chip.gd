@@ -12,6 +12,7 @@ func setup(id: String) -> void:
 	_tint($Box, "panel", col)
 	_tint($Tag, "normal", col)
 	$Tag.text = "%d %s" % [c.pts, c.name]
+	Lang.fit($Tag, 0.94)
 
 
 func _tint(n: Control, style: String, col: Color) -> void:

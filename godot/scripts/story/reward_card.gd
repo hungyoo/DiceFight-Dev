@@ -28,6 +28,8 @@ func setup(id: String) -> void:
 	chosen = false
 	$Body/Title.text = GameData.SKILL[id].name
 	$Body/Desc.text = GameData.SKILL[id].desc
+	Lang.fit($Body/Title)
+	Lang.fit($Body/Note)
 
 
 func _move() -> void:

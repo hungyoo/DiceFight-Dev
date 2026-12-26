@@ -18,7 +18,7 @@ func show_info(skill: HeroSkill, g: Battle) -> void:
 
 func show_observe(skill: HeroSkill, g: Battle, stance: String) -> void:
 	var ty: Dictionary = GameData.TYPES[stance]
-	_fill(skill.data.name, CardInfo.with_fists("這回合牠會出「%s」 %s" % [ty.name, ty.label]), "", "剩 %d 回合" % skill.left(g.round_no))
+	_fill(skill.data.name, CardInfo.with_fists(tr("這回合牠會出「%s」 %s") % [tr(ty.name), ty.label]), "", tr_n("剩 %d 回合", "剩 %d 回合", skill.left(g.round_no)) % skill.left(g.round_no))
 	$Box/Foot/Cast.hide()
 
 

@@ -216,6 +216,8 @@ func deal(new_idx: Array, deck: Vector2) -> float:
 		t.tween_property(c, "rotation", pile_rot, time).set_delay(start)
 		t.tween_property(c, "scale", Vector2.ONE * CARD_W / FACE.x, time).set_delay(start)
 		t.tween_property(c, "modulate:a", 1.0, 0.04).set_delay(start)
+		if o >= 0:
+			t.tween_callback(Sound.sfx.bind("deal")).set_delay(start)
 		var to := spot(h)
 		t.tween_property(c, "z_index", 0, 0.0).set_delay(spread)
 		t.tween_property(c, "position", to.origin - FACE / 2.0, DEAL_SPREAD).set_delay(spread)

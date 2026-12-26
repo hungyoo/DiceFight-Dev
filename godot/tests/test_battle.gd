@@ -9,6 +9,7 @@ var checked := 0
 
 
 func _ready() -> void:
+	Lang.use("zh")   # 比對資料是中文的
 	var f := FileAccess.open("res://tests/fixtures/battle_js.json", FileAccess.READ)
 	var data: Dictionary = JSON.parse_string(f.get_as_text())
 	for game in data.games:

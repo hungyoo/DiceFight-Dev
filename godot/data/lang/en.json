@@ -1,0 +1,277 @@
+{
+	"cards": {
+		"k01": {
+			"name": "Jab",
+			"ps": "Probe",
+			"pt": "The first card played this round: DMG +1",
+			"bs": "Parry",
+			"bt": "If this is your only block card this round: Block +2"
+		},
+		"k02": {
+			"name": "Step",
+			"ps": "Footwork",
+			"pt": "If you play 3+ cards this round: DMG +2",
+			"bs": "Sidestep",
+			"bt": "Block +2"
+		},
+		"k03": {
+			"name": "Focus",
+			"ps": "Gather",
+			"pt": "Your Action Points next round +1",
+			"bs": "Breathe",
+			"bt": "Recover 2 HP"
+		},
+		"k04": {
+			"name": "Sweep",
+			"ps": "Trip",
+			"pt": "If it deals damage: opponent's Action Points next round −1 (min 1)",
+			"bs": "Low Guard",
+			"bt": "If the opponent's stance is ✋: Block +3"
+		},
+		"k05": {
+			"name": "Straight",
+			"ps": "Breakthrough",
+			"pt": "If your stance is ✌️: DMG +2",
+			"bs": "Counterpunch",
+			"bt": "If the opponent's stance is ✌️: Block +2"
+		},
+		"k06": {
+			"name": "Side Kick",
+			"ps": "Mid Kick",
+			"pt": "If a Chain forms this round: DMG +2",
+			"bs": "Back Off",
+			"bt": "Draw 1 extra card next round"
+		},
+		"k07": {
+			"name": "Takedown",
+			"ps": "Grapple",
+			"pt": "If your stance is ✋: DMG +3",
+			"bs": "Clinch",
+			"bt": "Opponent's Action Points next round −1 (min 1)"
+		},
+		"k08": {
+			"name": "Guard",
+			"ps": "Steady",
+			"pt": "Recover 2 HP",
+			"bs": "Riposte",
+			"bt": "Opponent takes 2 damage"
+		},
+		"k09": {
+			"name": "Haymaker",
+			"ps": "Heavy Blow",
+			"pt": "This attack deals at least 4 damage (blocks can't push it below 4)",
+			"bs": "Best Defense",
+			"bt": "Opponent takes 4 damage"
+		},
+		"k10": {
+			"name": "Spin Kick",
+			"ps": "Momentum",
+			"pt": "If you won the attack by stance: DMG +2",
+			"bs": "Whirl",
+			"bt": "Draw 1 extra card next round"
+		},
+		"k11": {
+			"name": "Shoulder Throw",
+			"ps": "Throw",
+			"pt": "If it deals damage: opponent discards 1 random card",
+			"bs": "Reversal",
+			"bt": "Opponent's Action Points next round −1 (min 1)"
+		},
+		"k12": {
+			"name": "Iron Shoulder",
+			"ps": "Impact",
+			"pt": "Opponent's total Block next round −3",
+			"bs": "Rebound",
+			"bt": "Half of the blocked damage (rounded down) bounces back to the opponent"
+		}
+	},
+	"attr": {
+		"str": {
+			"name": "Strength"
+		},
+		"agi": {
+			"name": "Agility"
+		},
+		"tec": {
+			"name": "Technique"
+		}
+	},
+	"characters": {
+		"hayate": {
+			"name": "Hayate Akaba",
+			"cls": "Strength",
+			"trait": "Power Fist",
+			"desc": "When a Chain forms, that attack deals +5 extra damage"
+		},
+		"rin": {
+			"name": "Rin Aoga",
+			"cls": "Agility",
+			"trait": "Combo",
+			"desc": "When you win the attack by stance: point budget +2"
+		},
+		"arashi": {
+			"name": "Arashi",
+			"cls": "Technique",
+			"trait": "Insight",
+			"desc": "When stances tie and points are compared: point die +2"
+		},
+		"gou": {
+			"name": "Go Toutetsu",
+			"cls": "Strength",
+			"trait": "Iron Wall",
+			"desc": "When blocking: total Block +3 (once per round)"
+		},
+		"akabane": {
+			"name": "Red Wing",
+			"cls": "Strength",
+			"trait": "Power Fist",
+			"desc": "When a Chain forms, that attack deals +5 extra damage"
+		},
+		"m_golem": {
+			"name": "Rubble Golem",
+			"cls": "Monster",
+			"trait": "Rock Habit",
+			"desc": "Plays ✊ half the time"
+		},
+		"m_hound": {
+			"name": "Rift Hound",
+			"cls": "Monster",
+			"trait": "Hound's Pace",
+			"desc": "Mostly cycles ✌️ → ✋ → ✊"
+		},
+		"m_ghost": {
+			"name": "Mirror Ghost",
+			"cls": "Monster",
+			"trait": "Mirror",
+			"desc": "Often copies the fist you played last round"
+		},
+		"m_guard": {
+			"name": "Faceless Guard",
+			"cls": "Elite",
+			"trait": "Iron Guard",
+			"desc": "Has \"Iron Wall\" (Block +3); plays only ✊ below half HP"
+		},
+		"m_cloud": {
+			"name": "Dark Cloud",
+			"cls": "Monster",
+			"trait": "Steadfast",
+			"desc": "Plays ✊ 90% of the time"
+		},
+		"m_shade": {
+			"name": "Shade",
+			"cls": "Monster",
+			"trait": "Shifting",
+			"desc": "Alternates every round: ✌️ when split, ✊ when merged (follows the pattern about 80% of the time)"
+		},
+		"m_lord": {
+			"name": "Dark Lord",
+			"cls": "Boss",
+			"trait": "Layers",
+			"desc": "Total Block +3 when blocking; below 2/3 HP, plays the fist that beats your last one"
+		},
+		"m_boss": {
+			"name": "Broken Self",
+			"cls": "Boss",
+			"trait": "Collapse",
+			"desc": "Uses your Other Self's trait; below half HP it reads your hand"
+		}
+	},
+	"obs_text": {
+		"m_cloud": "Mostly plays ✊ (about 90%), sometimes random.",
+		"m_shade": "Alternates every round: ✌️ when split, ✊ when merged (about 80%).",
+		"m_lord": "Random above 2/3 HP; below 2/3 HP, plays the fist that beats your last one."
+	},
+	"skills": {
+		"reroll": {
+			"name": "Reroll",
+			"desc": "Roll the point die twice each round and keep the higher"
+		},
+		"peek": {
+			"name": "Insight",
+			"desc": "Each round, reveal 1 random card in the enemy's hand"
+		},
+		"cheer": {
+			"name": "Rally",
+			"desc": "Recover 2 HP at the end of each round"
+		},
+		"predict": {
+			"name": "Foresight",
+			"desc": "Each round, learn one fist the enemy won't throw"
+		},
+		"focus": {
+			"name": "Focus",
+			"desc": "Win the attack by stance: point budget +1"
+		}
+	},
+	"hero_skills": {
+		"akabane": {
+			"name": "Observe",
+			"summary": "See through the opponent's fist strategy for 3 rounds"
+		}
+	},
+	"hero_use_text": {
+		"rps": "during the RPS phase (before throwing)",
+		"play": "when attacking",
+		"block": "when blocking"
+	},
+	"speakers": {
+		"[主角]": {
+			"name": "[Hero]"
+		},
+		"赤羽": {
+			"name": "Red Wing"
+		}
+	},
+	"story": {
+		"P01": "The evening street looked the same as always. Crowds heading home, traffic lights at the crossing, ad jingles from the convenience store. Everything felt familiar.",
+		"P02": "…That's weird.",
+		"P03": "I stopped. The sign on the shop I had just passed didn't look the way I remembered. When I looked closer, it seemed like I had just remembered it wrong.",
+		"P04": "I've been getting this feeling a lot lately. I walk the same road every day, but something always feels off.",
+		"P05": "The street was as busy as ever. Music spilled out of the shops, yet it sounded half a beat too slow.",
+		"P06": "Am I just tired…?",
+		"P07": "The sky slowly darkened. When I reached the street corner, the scene in front of me suddenly rippled like the surface of water.",
+		"P08": "!!!??????",
+		"P09": "I thought my eyes were playing tricks on me, but what I saw was real.",
+		"P10": "In an instant, darkness swallowed the street. The noise around me went silent, and it wasn't just the sound that was erased. The colors were stolen too.",
+		"P11": "All I could see was darkness, and eerie purple specks of light that looked like they could devour me.",
+		"P12": "Where… am I?",
+		"P13": "Not far away, the darkness churned. A strange black mass rose out of the void, shaped like a constantly shifting dark cloud. It had no clear face, but it radiated a suffocating malice, as if it were staring right at me.",
+		"P14": "What is that thing?",
+		"P15": "The black mass surged forward like a giant curtain, lunging at me. I wanted to run, but the darkness held my feet in place. Only one thought was left: I don't want to die!!!",
+		"P16": "Deep in my chest, something suddenly resonated. As if answering that desperate wish, a figure wrapped in light appeared in front of me and blocked the black mass just in time.",
+		"P17": "Get back!",
+		"P18": "Who… are you?",
+		"P19": "I could ask you the same. But more importantly, are you okay?",
+		"P20": "I'm fine. It didn't touch me.",
+		"P21": "Good, you're not hurt. But that thing isn't letting us go yet.",
+		"P22": "Listen. I'll find a way to attack it. You back me up.",
+		"P23": "I have no idea what to do!",
+		"P24": "That's okay. Go with your gut. Let's survive this first move!",
+		"P25": "(First battle tutorial)",
+		"P26": "The black mass churned violently, then scattered as if it had lost its shape, melting into the surrounding darkness. Silence returned, leaving only my ragged breathing and the faint light of the figure beside me.",
+		"P27": "What was that?! Thank you.",
+		"P28": "I don't know either, but at least we're both alive.",
+		"P29": "So what do we do now? I want to go home.",
+		"P30": "I don't know where the exit is either. But the darkness here seems to be flowing in one direction. Let's follow it and see if we can find a way out.",
+		"P31": "The two of us followed the flow of the darkness. I realized this was actually a street I knew, only now it was ruined and crumbling.",
+		"P32": "Can we really get out? This darkness seems endless.",
+		"P33": "At least it's flowing forward. Careful. Looks like another one is coming!",
+		"P34": "Ahead, the darkness suddenly gathered into a long, thin shadow. It slid along the ground, splitting into several black tendrils, then merging back together the next moment, blocking our way.",
+		"P35": "Here it comes again… At least this time I know how to face it.",
+		"P36": "Don't let its movements fool you. Read its pattern and attack hard!",
+		"P37": "(Second battle)",
+		"P38": "After the black monster faded, the darkness ahead parted like a tide. An even deeper space slowly came into view, and in its center, a huge silhouette was writhing.",
+		"P39": "That thing up ahead… it's different from before.",
+		"P40": "Yeah. Much stronger. Careful! Looks like they won't give us a moment to breathe!",
+		"P41": "The flowing darkness slowly condensed into an enormous form. Unlike the monsters before, it didn't just gather and scatter. It looked like countless layers of darkness stacked together, and its devouring malice was far stronger than the last two.",
+		"P42": "Looks like if we beat it, we can get out of here!",
+		"P43": "(Boss battle)",
+		"P44": "The Dark Lord's form finally collapsed, and the vast darkness sank into the void as if its power had been drained. Not far away, a light appeared.",
+		"P45": "Is that… the exit?",
+		"P46": "Looks like it. Go, before it disappears!",
+		"P47": "I stepped into the light. The darkness closed quickly behind me, and the familiar sounds of the street returned. Before my vision cleared, I thought I saw a thin crack still hanging in the distant air.",
+		"P48": "Is all of that… really over?",
+		"P49": "For now, let's just get out of here. We'll figure out the rest later.",
+		"P50": "End of the Prologue: \"Realm of the Rift\"."
+	}
+}

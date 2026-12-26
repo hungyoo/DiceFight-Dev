@@ -2,7 +2,7 @@ class_name BattleScreen
 extends Control
 ## 戰鬥畫面：把規則引擎（Battle）的狀態畫出來，並把玩家的操作交給它。規則都在 scripts/core/，這裡不算規則。
 ## 位置都用設計稿座標（2560×1440），直接在編輯器裡拖動節點就能調整版面。
-## 出牌、動畫、技能、選單都在這裡；音效（第 5 步）和獲勝畫面（第 4 步）還沒接。
+## 勝利、失敗畫面不在這裡，由劇情畫面（scripts/story/）接手。
 ##
 ## 一回合：選猜拳卡 → 出拳 → 進攻方出牌／防守方減傷 → 結算 → 下一回合
 
@@ -69,6 +69,7 @@ var _say_id := 0
 
 func _ready() -> void:
 	_hand_home = hand.position
+	Sound.music("battle")
 	for c: Control in [$Top, $Bottom, $Hero, $Monster, $Center] + rps.get_children() + \
 			["HeroStance", "MonsterStance", "HeroDie", "MonsterDie", "HeroTag", "MonsterTag", "HeroPop", "MonsterPop"].map(func(n): return $Top.get_node(n)):
 		_home[c] = c.position
@@ -185,6 +186,7 @@ func _throw() -> void:
 	refresh()
 	if not fast:
 		throw_view.play_throw(roll)
+		Sound.sfx("dice")
 		if not await _wait(1.3, run): return
 		if roll.any(func(x): return x.rr != null):
 			throw_view.show_reroll(roll)
@@ -195,6 +197,7 @@ func _throw() -> void:
 	var tie: bool = g.rep.winner == null
 	if not fast:
 		throw_view.show_result(roll, g.rep.winner, _result_text())
+		Sound.sfx("dice_stop")
 		if not await _wait(0.8, run): return
 	_throwing = false
 	refresh()
@@ -224,11 +227,11 @@ func _wait(t: float, run: int) -> bool:
 
 func _result_text() -> String:
 	if g.rep.winner == null:
-		return "平手！雙方都不能出牌"
+		return tr("平手！雙方都不能出牌")
 	var by_stance: bool = g.rep.reason == "stance"
 	if g.rep.winner == 0:
-		return ("克制！" if by_stance else "比點勝！") + "赤羽進攻"
-	return ("被克制！" if by_stance else "比點輸！") + "赤羽防守"
+		return (tr("克制！") if by_stance else tr("比點勝！")) + tr("赤羽進攻")
+	return (tr("被克制！") if by_stance else tr("比點輸！")) + tr("赤羽防守")
 
 
 # ====== 主角技能、輔助技能提示、特性說明 ======
@@ -276,15 +279,15 @@ func _draw_tips() -> void:
 	var pos := Vector2(262, 272)
 	match _tip:
 		"me":
-			title = "特性「%s」" % g.P[0].char_data().trait
+			title = tr("特性「%s」") % g.P[0].char_data().trait
 			text = g.P[0].char_data().desc
 		"mon":
-			title = "特性「%s」" % g.P[1].char_data().trait
+			title = tr("特性「%s」") % g.P[1].char_data().trait
 			text = _monster_trait_text(g.P[1])
 			pos = Vector2(2295 - box.custom_minimum_size.x, 274)
 		_:
-			title = "輔助技能「%s」" % GameData.SKILL[_tip].name
-			text = GameData.SKILL[_tip].desc + "（本關持續生效）"
+			title = tr("輔助技能「%s」") % GameData.SKILL[_tip].name
+			text = GameData.SKILL[_tip].desc + tr("（本關持續生效）")
 			pos = Vector2(275, 282 + skills.find(_tip) * 74)
 	box.get_node("Text").text = "[color=#ffd400]%s[/color]\n%s" % [title, CardInfo.with_fists(text)]
 	box.position = pos
@@ -294,10 +297,10 @@ func _draw_tips() -> void:
 ## 怪物特性說明：故意不把出拳習慣講白，讓玩家自己觀察（跟網頁版 monTraitText 一樣）
 func _monster_trait_text(m: Fighter) -> String:
 	match m.char_id:
-		"m_lord": return "擁有「層疊之軀」（減傷 +3）；HP 降低後出拳方式似乎會改變"
-		"m_guard": return "擁有「鐵壁」（減傷 +3）；出拳習慣：觀察看看"
+		"m_lord": return tr("擁有「層疊之軀」（減傷 +3）；HP 降低後出拳方式似乎會改變")
+		"m_guard": return tr("擁有「鐵壁」（減傷 +3）；出拳習慣：觀察看看")
 		"m_cloud": return m.char_data().desc
-	return "出拳有固定習慣，觀察戰鬥紀錄找出規律"
+	return tr("出拳有固定習慣，觀察戰鬥紀錄找出規律")
 
 
 ## 點畫面其他地方就收起說明
@@ -320,10 +323,10 @@ func _make_notes() -> void:
 	var foe: Fighter = g.P[1]
 	if skills.has("peek") and not foe.hand.is_empty():
 		var c: Dictionary = GameData.CARD[foe.hand.pick_random()]
-		_notes.append("「洞悉」：%s 手上有「%s」（%d 點，傷害 %d，減傷 %d）" % [foe.label, c.name, c.pts, c.dmg, c.block])
+		_notes.append(tr("「洞悉」：%s 手上有「%s」（%d 點，傷害 %d，減傷 %d）") % [foe.label, c.name, c.pts, c.dmg, c.block])
 	if skills.has("predict"):
 		var no: Array = GameData.STANCES.filter(func(s): return s != _ai_pick.stance)
-		_notes.append("「預判」：%s 本回合不會出 %s" % [foe.label, GameData.TYPES[no.pick_random()].label])
+		_notes.append(tr("「預判」：%s 本回合不會出 %s") % [foe.label, GameData.TYPES[no.pick_random()].label])
 
 
 ## 赤羽的提醒（紅框），優先於教學提示
@@ -340,14 +343,14 @@ func _tutor_text() -> String:
 	if not _setup.get("tutorial", g.P[1].char_id == "m_cloud"):
 		return ""
 	if g.phase == "CHOOSE":
-		return "牠好像很愛出 ✊……出 ✋ 就能克制牠，成為[y]進攻方[/y]！" if g.round_no == 1 else \
-			"看穿對手的出拳習慣，就能一直壓制牠。手上的牌也可以當作選拳參考。"
+		return tr("牠好像很愛出 ✊……出 ✋ 就能克制牠，成為[y]進攻方[/y]！") if g.round_no == 1 else \
+			tr("看穿對手的出拳習慣，就能一直壓制牠。手上的牌也可以當作選拳參考。")
 	if _attacking():
-		return "點數骰決定這回合能出幾點的牌。依序點選手牌，排成 [y]1→2[/y]、[y]2→3[/y] 或 [y]1→2→3[/y] 的升冪會觸發技能！"
+		return tr("點數骰決定這回合能出幾點的牌。依序點選手牌，排成 [y]1→2[/y]、[y]2→3[/y] 或 [y]1→2→3[/y] 的升冪會觸發技能！")
 	if _defending():
-		return "被克制了，這回合我們是[y]防守方[/y]。別慌，可以依升冪順序出牌來[y]減傷[/y]，減傷會累加。"
+		return tr("被克制了，這回合我們是[y]防守方[/y]。別慌，可以依升冪順序出牌來[y]減傷[/y]，減傷會累加。")
 	if g.phase == "ROUND_END":
-		return "看看雙方各受到多少傷害。準備好就進入下一回合。"
+		return tr("看看雙方各受到多少傷害。準備好就進入下一回合。")
 	return ""
 
 
@@ -388,7 +391,7 @@ func _check_form() -> void:
 	var m: Fighter = g.P[1]
 	if m.char_id == "m_lord" and not form2 and g.round_no > 1 and m.hp <= m.max_hp * 2.0 / 3.0:
 		form2 = true
-		_say("小心！牠的型態改變了，或許出拳的規則也變了。")
+		_say(tr("小心！牠的型態改變了，或許出拳的規則也變了。"))
 
 
 ## 換形態：舊圖發亮淡出、新圖淡入
@@ -441,6 +444,7 @@ func _play_hit() -> void:
 	var count: int = r.play.ids.size()
 	if count > 0:
 		attack_fx.play(count, r.winner)
+		Sound.sfx("hit" if r.damage.max() > 0 else "block")
 	for i in 2:
 		if r.damage[i] > 0:
 			_shake([$Hero, $Monster][i])
@@ -512,7 +516,8 @@ func _play_ko() -> void:
 
 
 func _show_ko_text() -> void:
-	$Ko.text = "勝利！" if g.winner == 0 else "敗北" if g.winner == 1 else "同歸於盡"
+	$Ko.text = tr("勝利！") if g.winner == 0 else tr("敗北") if g.winner == 1 else tr("同歸於盡")
+	Lang.fit($Ko)
 	$Ko.add_theme_color_override("font_color", Color("ffd400") if g.winner == 0 else Color("9aa0b4"))
 	$Ko.show()
 
@@ -699,6 +704,9 @@ func _draw_fighters() -> void:
 	$Top/MonsterName.text = m.char_data().name
 	$Top/HeroTrait.text = p.char_data().trait
 	$Top/MonsterTrait.text = m.char_data().trait
+	for c: Control in [$Top/HeroName, $Top/MonsterName, $Top/HeroTrait]:
+		Lang.fit(c)
+	Lang.fit($Top/MonsterTrait, 0.54)   # 按鈕比標籤圖寬，字要留在圖裡
 	$Top/HeroAtk.text = "%02d" % p.base_atk()
 	$Top/HeroDef.text = "%02d" % p.base_def()
 	$Top/MonsterAtk.text = "%02d" % m.base_atk()
@@ -747,15 +755,15 @@ func _draw_bottom() -> void:
 	if g.phase == "GAME_OVER" and _setup.get("story", false):
 		action.hide()
 	match g.phase:
-		"CHOOSE": _set_action("出拳", rps.selected != "")
-		"ROUND_END": _set_action("下一回合", true)
-		"GAME_OVER": _set_action("再打一次", true)
-		_: _set_action("行動", ev.get("ok", true))
+		"CHOOSE": _set_action(tr("出拳"), rps.selected != "")
+		"ROUND_END": _set_action(tr("下一回合"), true)
+		"GAME_OVER": _set_action(tr("再打一次"), true)
+		_: _set_action(tr("行動"), ev.get("ok", true))
 
 
 func _set_action(text: String, enabled: bool) -> void:
 	$Bottom/Action/Text.text = text
-	$Bottom/Action/Text.add_theme_font_size_override("font_size", 60 if text.length() <= 2 else 46)
+	Lang.fit($Bottom/Action/Text, 0.82, 60 if text.length() <= 2 or Lang.is_en() else 46)
 	action.disabled = not enabled
 	action.modulate = Color.WHITE if enabled else Color(0.45, 0.45, 0.5, 0.4)
 
@@ -811,26 +819,26 @@ func _draw_message() -> void:
 	if _ended():
 		pass
 	elif g.phase == "CHOOSE":
-		msg = "選一張猜拳卡，再按「出拳」" if howto else ""
+		msg = tr("選一張猜拳卡，再按「出拳」") if howto else ""
 	elif _picking() and not seq.is_empty():
 		var ev := _eval(seq)
 		if not ev.ok:
 			warn = ev.reason
 		if _attacking():
-			sub = "傷害 [color=#ffd400]%d[/color]" % ev.dmg
+			sub = tr("傷害 [color=#ffd400]%d[/color]") % ev.dmg
 			if ev.active:
-				sub += "・升冪 %s 成立" % g.run_text(ev)
+				sub += tr("・升冪 %s 成立") % g.run_text(ev)
 		elif ev.ok:
-			sub = "減傷 [color=#ffd400]%d[/color]" % ev.block
+			sub = tr("減傷 [color=#ffd400]%d[/color]") % ev.block
 	elif _attacking():
 		msg = _result_text()
-		sub = "依序點選手牌，按「行動」" if howto else ""
+		sub = tr("依序點選手牌，按「行動」") if howto else ""
 	elif _defending():
 		msg = _result_text()
-		sub = "對手已蓋牌。可出 1 張，或依升冪（1→2、2→3、1→2→3）出多張減傷" if howto else ""
+		sub = tr("對手已蓋牌。可出 1 張，或依升冪（1→2、2→3、1→2→3）出多張減傷") if howto else ""
 	elif g.phase == "RESOLVE":
-		msg = "防守：沒有點數 ≤ %d 的牌，無法減傷" % g.rep.roll[0].budget
-		sub = "按「行動」承受這一擊"
+		msg = tr("防守：沒有點數 ≤ %d 的牌，無法減傷") % g.rep.roll[0].budget
+		sub = tr("按「行動」承受這一擊")
 	$Center/Msg.text = msg
 	$Center/Sub.text = sub
 	$Center/Warn.text = warn
@@ -871,6 +879,7 @@ func _build_skill_tags() -> void:
 		t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		t.add_theme_font_size_override("font_size", 36)
 		tag.add_child(t)
+		Lang.fit(t)
 
 
 func _glow(scale_by: float) -> ShaderMaterial:

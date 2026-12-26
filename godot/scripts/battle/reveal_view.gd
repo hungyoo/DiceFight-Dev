@@ -16,11 +16,13 @@ func show_round(g: Battle) -> void:
 		var attacking: bool = r.winner == i
 		var got = r.get("play") if attacking else r.get("block")
 		var value: int = (got.dmg if attacking else got.value) if got else 0
-		side.get_node("Title").text = "%s　[color=#ffd400]%s %d[/color]" % [g.P[i].label, "攻擊" if attacking else "減傷", value]
+		side.get_node("Title").text = "%s　[color=#ffd400]%s %d[/color]" % [g.P[i].label, tr("攻擊") if attacking else tr("減傷"), value]
 		side.get_node("Atk").visible = attacking
 		side.get_node("Def").visible = not attacking
+		Lang.fit(side.get_node("Atk"), 0.94)
+		Lang.fit(side.get_node("Def"), 0.94)
 		_fill(side, got.ids if got else [], not attacking)
-	$Sub.text = "本回合損血：%s [color=#ffd400]%d[/color]・%s [color=#ffd400]%d[/color]" % [g.P[0].label, r.damage[0], g.P[1].label, r.damage[1]]
+	$Sub.text = tr("本回合損血：%s [color=#ffd400]%d[/color]・%s [color=#ffd400]%d[/color]") % [g.P[0].label, r.damage[0], g.P[1].label, r.damage[1]]
 
 
 func _fill(side: Control, ids: Array, defending: bool) -> void:

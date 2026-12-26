@@ -32,7 +32,7 @@ func _init(setup: Array, seed := -1, dice_override: Dice = null) -> void:
 		f.hp = int(s.get("hp", GameData.HP))
 		f.max_hp = int(s.get("max", f.hp))
 		f.ai = bool(s.get("ai", false))
-		f.label = s.get("label", "電腦" if f.ai else "玩家 %d" % (i + 1))
+		f.label = s.get("label", tr("電腦") if f.ai else tr("玩家 %d") % (i + 1))
 		f.passive = s.get("passive", []).duplicate()
 		f.draw_pile = dice.shuffle(GameData.expand(s.deck))
 		P.append(f)
@@ -52,7 +52,7 @@ func draw(p: Fighter, n: int, initial := false) -> int:
 			p.draw_pile = dice.shuffle(p.discard)
 			p.discard = []
 			if not initial:
-				history.append("%s 牌庫耗盡，棄牌堆洗回牌庫。" % p.label)
+				history.append(tr("%s 牌庫耗盡，棄牌堆洗回牌庫。") % p.label)
 		p.hand.append(p.draw_pile.pop_back())
 		got += 1
 	return got
@@ -87,7 +87,7 @@ func start_round() -> void:
 
 func _tr_who(p: Fighter, id: String) -> String:
 	var n: String = GameData.CHAR[id].name
-	return p.label if (n.begins_with(p.label) or p.label == n) else "%s（%s）" % [p.label, n]
+	return p.label if (n.begins_with(p.label) or p.label == n or p.char_id == "akabane") else tr("%s（%s）") % [p.label, n]
 
 
 func _tie_value(p: Fighter, point: int) -> int:
@@ -113,14 +113,14 @@ func step_choose(choices: Array) -> bool:
 		if p.fx.get("reroll", false) or p.passive.has("reroll"):
 			var d2 := dice.d6()
 			rr = [die, d2]
-			lines.append("%s 輔助技能「重擲」：點數骰 %d 與 %d，取 %d" % [p.label, die, d2, maxi(die, d2)])
+			lines.append(tr("%s 輔助技能「重擲」：點數骰 %d 與 %d，取 %d") % [p.label, die, d2, maxi(die, d2)])
 			die = maxi(die, d2)
 		var point := die  # 比點只看骰子本身；卡牌效果只加在行動點數
 		var act := maxi(1, die + int(p.cur.point))
 		if p.cur.point:
-			lines.append("%s 上回合技能影響：行動點數 %d %s %d = %d" % [p.label, die, "+" if p.cur.point > 0 else "−", absi(p.cur.point), act])
+			lines.append(tr("%s 上回合技能影響：行動點數 %d %s %d = %d") % [p.label, die, "+" if p.cur.point > 0 else "−", absi(p.cur.point), act])
 		if p.cur.blockMinus:
-			lines.append("%s 上回合技能影響：本回合減傷合計 −%d" % [p.label, p.cur.blockMinus])
+			lines.append(tr("%s 上回合技能影響：本回合減傷合計 −%d") % [p.label, p.cur.blockMinus])
 		p.fx = {}
 		roll.append({"stance": choices[i].stance, "die": die, "point": point, "mod": int(p.cur.point), "budget": act, "rr": rr})
 	rep = {"roll": roll, "lines": lines}
@@ -162,25 +162,25 @@ func step_matchup() -> bool:
 	var T := GameData.TYPES
 	if r.reason == "stance":
 		var w: int = r.winner
-		r.lines.append("%s 的「%s」克制「%s」，成為進攻方" % [P[w].label, T[r.roll[w].stance].label, T[r.roll[1 - w].stance].label])
+		r.lines.append(tr("%s 的「%s」克制「%s」，成為進攻方") % [P[w].label, T[r.roll[w].stance].label, T[r.roll[1 - w].stance].label])
 		if P[w].tr == "rin":
 			r.roll[w].budget += GameData.RIN_BUDGET_BONUS
 			r.rinBonus = true
 		if P[w].passive.has("focus"):
 			r.roll[w].budget += GameData.FOCUS_BONUS
 			r.focusBonus = true
-			r.lines.append("%s 輔助技能「集中」：出牌預算 +%d" % [P[w].label, GameData.FOCUS_BONUS])
+			r.lines.append(tr("%s 輔助技能「集中」：出牌預算 +%d") % [P[w].label, GameData.FOCUS_BONUS])
 	elif r.reason == "point":
-		r.lines.append("雙方都是「%s」，比點數骰 %d : %d，%s 成為進攻方" % [T[a.stance].label, r.tie[0], r.tie[1], P[r.winner].label])
+		r.lines.append(tr("雙方都是「%s」，比點數骰 %d : %d，%s 成為進攻方") % [T[a.stance].label, r.tie[0], r.tie[1], P[r.winner].label])
 		for p: Fighter in P:
 			if p.tr == "arashi":
-				r.lines.append("%s特性「洞察」：比點數時 +%d" % [_tr_who(p, "arashi"), GameData.ARASHI_TIE_BONUS])
+				r.lines.append(tr("%s特性「洞察」：比點數時 +%d") % [_tr_who(p, "arashi"), GameData.ARASHI_TIE_BONUS])
 	else:
-		r.lines.append("雙方都是「%s」，點數也相同（%d : %d），平手，雙方都不能出牌" % [T[a.stance].label, r.tie[0], r.tie[1]])
+		r.lines.append(tr("雙方都是「%s」，點數也相同（%d : %d），平手，雙方都不能出牌") % [T[a.stance].label, r.tie[0], r.tie[1]])
 		finish_round()
 		return true
 	if P[r.winner].penalty:
-		r.lines.append("%s 本回合換人，無法出牌" % P[r.winner].label)
+		r.lines.append(tr("%s 本回合換人，無法出牌") % P[r.winner].label)
 		r.play = {"ids": [], "dmg": 0, "draws": 0, "trig": [], "runs": [], "sk": []}
 		r.block = null
 		r.revealed = true
@@ -202,7 +202,7 @@ func eval_play(i: int, idxs: Array) -> Dictionary:
 	var out := {"ok": true, "reason": "", "ids": [], "chain": 0, "active": false, "base": base, "budget": base, "spent": 0, "dmg": 0, "draws": 0, "trig": [], "runs": [], "sk": []}
 	if not _valid_idxs(p, idxs):
 		out.ok = false
-		out.reason = "選牌不正確"
+		out.reason = tr("選牌不正確")
 		return out
 	var ids: Array = idxs.map(func(h): return p.hand[h])
 	out.ids = ids
@@ -229,7 +229,7 @@ func eval_play(i: int, idxs: Array) -> Dictionary:
 		out.budget = base + bonus
 		if out.spent > out.budget:
 			out.ok = false
-			out.reason = "點數不足：已用 %d，預算 %d" % [out.spent, out.budget]
+			out.reason = tr("點數不足：已用 %d，預算 %d") % [out.spent, out.budget]
 	out.runs = runs
 	out.active = not runs.is_empty()
 	for rn in runs:
@@ -249,11 +249,11 @@ func eval_play(i: int, idxs: Array) -> Dictionary:
 	if out.active and p.tr == "hayate":
 		out.dmg += GameData.HAYATE_CHAIN_BONUS
 	# 卡片出牌技能（傷害加成類）
-	out.sk = ["基礎攻擊 +%d" % b_atk] if b_atk else []
+	out.sk = [tr("基礎攻擊 +%d") % b_atk] if b_atk else []
 	var st: String = rep.roll[i].stance
 	var add := func(id: String, v: int):
 		out.dmg += v
-		out.sk.append("「%s」出牌技能：傷害 +%d" % [C[id].name, v])
+		out.sk.append(tr("「%s」出牌技能：傷害 +%d") % [C[id].name, v])
 	for k in ids.size():
 		var id: String = ids[k]
 		if id == "k01" and k == 0: add.call(id, 1)
@@ -272,7 +272,7 @@ func run_text(ev: Dictionary) -> String:
 		for j in range(rn[0], rn[0] + rn[1]):
 			pts.append(str(GameData.CARD[ev.ids[j]].pts))
 		parts.append("→".join(pts))
-	return "、".join(parts)
+	return tr("、").join(parts)
 
 
 func can_block_with(i: int, h: int) -> bool:
@@ -296,20 +296,20 @@ func step_play(idxs: Array) -> bool:
 	r.playLines = PL
 	var C := GameData.CARD
 	if ev.ids.is_empty():
-		PL.append("%s 沒有出牌" % p.label)
+		PL.append(tr("%s 沒有出牌") % p.label)
 	else:
-		PL.append("%s 依序打出 %s，點數 %d / %d" % [p.label, " → ".join(ev.ids.map(func(id): return "「%s」(%d)" % [C[id].name, C[id].pts])), ev.spent, ev.budget])
+		PL.append(tr("%s 依序打出 %s，點數 %d / %d") % [p.label, " → ".join(ev.ids.map(func(id): return tr("「%s」(%d)") % [C[id].name, C[id].pts])), ev.spent, ev.budget])
 		if ev.active:
 			var tl := []
 			for k in ev.ids.size():
 				if ev.trig[k]:
-					tl.append("「%s」%s" % [C[ev.ids[k]].name, GameData.asc_text(C[ev.ids[k]])])
-			PL.append("升冪 %s 成立！%s" % [run_text(ev), "、".join(tl)])
+					tl.append(tr("「%s」%s") % [C[ev.ids[k]].name, GameData.asc_text(C[ev.ids[k]])])
+			PL.append(tr("升冪 %s 成立！%s") % [run_text(ev), tr("、").join(tl)])
 			if p.tr == "hayate":
-				PL.append("%s特性「豪腕」：升冪額外 +%d 傷害" % [_tr_who(p, "hayate"), GameData.HAYATE_CHAIN_BONUS])
+				PL.append(tr("%s特性「豪腕」：升冪額外 +%d 傷害") % [_tr_who(p, "hayate"), GameData.HAYATE_CHAIN_BONUS])
 		PL.append_array(ev.sk)
 		if r.get("rinBonus", false):
-			PL.append("%s特性「連擊」：出牌預算 +%d" % [_tr_who(p, "rin"), GameData.RIN_BUDGET_BONUS])
+			PL.append(tr("%s特性「連擊」：出牌預算 +%d") % [_tr_who(p, "rin"), GameData.RIN_BUDGET_BONUS])
 	var L: Fighter = P[1 - w]
 	# 攻擊牌先蓋著：防守方看不到攻擊牌就要選減傷，結算時一起揭露
 	phase = "RESOLVE"
@@ -319,7 +319,7 @@ func step_play(idxs: Array) -> bool:
 			break
 	if phase == "RESOLVE":
 		r.block = null
-		r.blockLines = ["%s 沒有點數 ≤ %d 的卡，無法減傷" % [L.label, r.roll[L.idx].budget]]
+		r.blockLines = [tr("%s 沒有點數 ≤ %d 的卡，無法減傷") % [L.label, r.roll[L.idx].budget]]
 	return true
 
 
@@ -330,7 +330,7 @@ func eval_block(i: int, idxs: Array) -> Dictionary:
 	var out := {"ok": true, "reason": "", "ids": [], "spent": 0, "block": 0, "budget": budget, "sk": []}
 	if not _valid_idxs(p, idxs):
 		out.ok = false
-		out.reason = "選牌不正確"
+		out.reason = tr("選牌不正確")
 		return out
 	var ids: Array = idxs.map(func(h): return p.hand[h])
 	out.ids = ids
@@ -343,11 +343,11 @@ func eval_block(i: int, idxs: Array) -> Dictionary:
 		out.block += C[id].block
 	if not ids.is_empty() and p.tr == "gou":
 		out.block += GameData.GOU_BLOCK_BONUS
-	out.sk = ["基礎防禦 +%d" % b_def] if b_def else []
+	out.sk = [tr("基礎防禦 +%d") % b_def] if b_def else []
 	var ost: String = rep.roll[1 - i].stance
 	var add := func(id: String, v: int):
 		out.block += v
-		out.sk.append("「%s」減傷技能：減傷 +%d" % [C[id].name, v])
+		out.sk.append(tr("「%s」減傷技能：減傷 +%d") % [C[id].name, v])
 	for id in ids:
 		if id == "k01" and ids.size() == 1: add.call(id, 2)
 		if id == "k02": add.call(id, 2)
@@ -356,17 +356,17 @@ func eval_block(i: int, idxs: Array) -> Dictionary:
 	if not ids.is_empty() and p.cur.blockMinus:
 		var m := mini(out.block, p.cur.blockMinus)
 		out.block -= m
-		out.sk.append("「鐵山靠」出牌技能影響：減傷 −%d" % m)
+		out.sk.append(tr("「鐵山靠」出牌技能影響：減傷 −%d") % m)
 	var chain_ok := true
 	for k in range(1, ids.size()):
 		if not asc_next(C[ids[k - 1]].pts, C[ids[k]].pts, k):
 			chain_ok = false
 	if ids.size() > 1 and not chain_ok:
 		out.ok = false
-		out.reason = "多張減傷必須依升冪順序：1→2、2→3、1→2→3（到 3 之後可再接 1）"
+		out.reason = tr("多張減傷必須依升冪順序：1→2、2→3、1→2→3（到 3 之後可再接 1）")
 	elif out.spent > budget:
 		out.ok = false
-		out.reason = "點數不足：已用 %d，預算 %d" % [out.spent, budget]
+		out.reason = tr("點數不足：已用 %d，預算 %d") % [out.spent, budget]
 	return out
 
 
@@ -380,7 +380,7 @@ func step_block(idxs) -> bool:
 	var r := rep
 	if idxs == null or idxs.is_empty():
 		r.block = null
-		r.blockLines = ["%s 不減傷" % L.label]
+		r.blockLines = [tr("%s 不減傷") % L.label]
 	else:
 		var ev := eval_block(l, idxs)
 		if not ev.ok:
@@ -388,10 +388,10 @@ func step_block(idxs) -> bool:
 		_discard(L, idxs)
 		r.block = {"ids": ev.ids, "value": ev.block}
 		var C := GameData.CARD
-		var bl := ["%s %s打出 %s 減傷 %s%s = %d" % [L.label, "依序" if ev.ids.size() > 1 else "",
-			" → ".join(ev.ids.map(func(id): return "「%s」(%d)" % [C[id].name, C[id].pts])),
+		var bl := [tr("%s %s打出 %s 減傷 %s%s = %d") % [L.label, tr("依序") if ev.ids.size() > 1 else "",
+			" → ".join(ev.ids.map(func(id): return tr("「%s」(%d)") % [C[id].name, C[id].pts])),
 			" + ".join(ev.ids.map(func(id): return str(C[id].block))),
-			(" + %d（%s「鐵壁」）" % [GameData.GOU_BLOCK_BONUS, GameData.CHAR.gou.name]) if L.char_id == "gou" else "", ev.block]]
+			(tr(" + %d（%s「鐵壁」）") % [GameData.GOU_BLOCK_BONUS, GameData.CHAR.gou.name]) if L.char_id == "gou" else "", ev.block]]
 		bl.append_array(ev.sk)
 		r.blockLines = bl
 	phase = "RESOLVE"
@@ -414,79 +414,79 @@ func step_resolve() -> bool:
 	var C := GameData.CARD
 	var d := maxi(0, raw - bl)
 	r.revealed = true
-	r.lines.append("雙方同時揭露出牌")
+	r.lines.append(tr("雙方同時揭露出牌"))
 	r.lines.append_array(r.get("playLines", []))
 	r.lines.append_array(r.get("blockLines", []))
 	if pids.has("k09") and d < mini(4, raw):
 		d = mini(4, raw)
-		r.lines.append("「重拳」出牌技能：至少造成 4 點傷害")
+		r.lines.append(tr("「重拳」出牌技能：至少造成 4 點傷害"))
 	var hp_before := [P[0].hp, P[1].hp]
 	var taken := [0, 0]  # 本回合各自受到的傷害
 	L.hp = maxi(0, L.hp - d)
 	taken[L.idx] += d
 	if raw > 0:
-		r.lines.append("傷害 %d%s = %d，%s 受到 %d 點傷害%s" % [raw, (" − 減傷 %d" % bl) if bl else "", d, L.label, d, "，HP 歸零" if L.hp <= 0 else "（剩餘 HP %d）" % L.hp])
+		r.lines.append(tr("傷害 %d%s = %d，%s 受到 %d 點傷害%s") % [raw, (tr(" − 減傷 %d") % bl) if bl else "", d, L.label, d, tr("，HP 歸零") if L.hp <= 0 else tr("（剩餘 HP %d）") % L.hp])
 	var dealt: int = hp_before[L.idx] - L.hp
 	var sk := func(t: String): r.lines.append(t)
 	var heal := func(p: Fighter, v: int, id: String, n: String):
 		if p.hp <= 0:
-			sk.call("%s「%s」%s：已被擊倒，無法回復" % [p.label, C[id].name, n])
+			sk.call(tr("%s「%s」%s：已被擊倒，無法回復") % [p.label, C[id].name, n])
 			return
 		var b := p.hp
 		p.hp = mini(p.max_hp, p.hp + v)
-		sk.call("%s「%s」%s：%s" % [p.label, C[id].name, n, ("回復 %d HP" % (p.hp - b)) if p.hp > b else "HP 已滿，沒有回復"])
+		sk.call(tr("%s「%s」%s：%s") % [p.label, C[id].name, n, (tr("回復 %d HP") % (p.hp - b)) if p.hp > b else tr("HP 已滿，沒有回復")])
 	var hurt := func(p: Fighter, v: int, id: String, n: String):
 		p.hp = maxi(0, p.hp - v)
 		taken[p.idx] += v
-		sk.call("%s「%s」%s：%s 受到 %d 點傷害" % [L.label if p.label == W.label else W.label, C[id].name, n, p.label, v])
+		sk.call(tr("%s「%s」%s：%s 受到 %d 點傷害") % [L.label if p.label == W.label else W.label, C[id].name, n, p.label, v])
 	# 出牌技能（結算效果）
 	for id in pids:
 		if id == "k03":
 			W.next.point += 1
-			sk.call("%s「蓄氣」出牌技能：下回合行動點數 +1" % W.label)
+			sk.call(tr("%s「蓄氣」出牌技能：下回合行動點數 +1") % W.label)
 		if id == "k04" and dealt > 0:
 			L.next.point -= 1
-			sk.call("%s「掃腿」出牌技能：%s 下回合行動點數 −1" % [W.label, L.label])
+			sk.call(tr("%s「掃腿」出牌技能：%s 下回合行動點數 −1") % [W.label, L.label])
 		if id == "k08":
-			heal.call(W, 2, id, "出牌技能")
+			heal.call(W, 2, id, tr("出牌技能"))
 		if id == "k11" and dealt > 0 and not L.hand.is_empty():
 			var h := int(floor(dice.rand() * L.hand.size()))
 			var c: String = L.hand[h]
 			L.hand.remove_at(h)
 			L.discard.append(c)
-			sk.call("%s「過肩摔」出牌技能：%s 隨機棄掉「%s」" % [W.label, L.label, C[c].name])
+			sk.call(tr("%s「過肩摔」出牌技能：%s 隨機棄掉「%s」") % [W.label, L.label, C[c].name])
 		if id == "k12":
 			L.next.blockMinus += 3
-			sk.call("%s「鐵山靠」出牌技能：%s 下回合減傷合計 −3" % [W.label, L.label])
+			sk.call(tr("%s「鐵山靠」出牌技能：%s 下回合減傷合計 −3") % [W.label, L.label])
 	# 減傷技能（結算效果）
 	for id in bids:
 		if id == "k03":
-			heal.call(L, 2, id, "減傷技能")
+			heal.call(L, 2, id, tr("減傷技能"))
 		if id == "k06":
 			L.pending_draw += 1
-			sk.call("%s「側踢」減傷技能：下回合多抽 1 張" % L.label)
+			sk.call(tr("%s「側踢」減傷技能：下回合多抽 1 張") % L.label)
 		if id == "k07":
 			W.next.point -= 1
-			sk.call("%s「抱摔」減傷技能：%s 下回合行動點數 −1" % [L.label, W.label])
+			sk.call(tr("%s「抱摔」減傷技能：%s 下回合行動點數 −1") % [L.label, W.label])
 		if id == "k08":
-			hurt.call(W, 2, id, "減傷技能")
+			hurt.call(W, 2, id, tr("減傷技能"))
 		if id == "k09":
-			hurt.call(W, 4, id, "減傷技能")
+			hurt.call(W, 4, id, tr("減傷技能"))
 		if id == "k10":
 			L.pending_draw += 1
-			sk.call("%s「迴旋踢」減傷技能：下回合多抽 1 張" % L.label)
+			sk.call(tr("%s「迴旋踢」減傷技能：下回合多抽 1 張") % L.label)
 		if id == "k11":
 			W.next.point -= 1
-			sk.call("%s「過肩摔」減傷技能：%s 下回合行動點數 −1" % [L.label, W.label])
+			sk.call(tr("%s「過肩摔」減傷技能：%s 下回合行動點數 −1") % [L.label, W.label])
 		if id == "k12":
 			var v := mini(bl, raw) / 2
 			if v > 0:
-				hurt.call(W, v, id, "減傷技能")
+				hurt.call(W, v, id, tr("減傷技能"))
 	r.damage = taken
 	if r.play.draws:
 		W.pending_draw += r.play.draws
 		r.drew = r.play.draws
-		r.lines.append("%s 升冪抽卡：下回合多抽 %d 張" % [W.label, r.play.draws])
+		r.lines.append(tr_n("%s 升冪抽卡：下回合多抽 %d 張", "%s 升冪抽卡：下回合多抽 %d 張", r.play.draws) % [W.label, r.play.draws])
 	finish_round()
 	return true
 
@@ -509,7 +509,7 @@ func finish_round() -> void:
 			if p.passive.has("cheer") and p.hp > 0 and p.hp < p.max_hp:
 				var b := p.hp
 				p.hp = mini(p.max_hp, p.hp + GameData.CHEER_HEAL)
-				r.lines.append("%s 輔助技能「鼓舞」：回復 %d HP（HP %d）" % [p.label, p.hp - b, p.hp])
+				r.lines.append(tr("%s 輔助技能「鼓舞」：回復 %d HP（HP %d）") % [p.label, p.hp - b, p.hp])
 	history.push_front({"round_no": round_no, "roll": r.roll, "winner": r.winner, "reason": r.reason, "lines": r.lines,
 		"hp": [P[0].hp, P[1].hp], "atk": atk, "blk": blk, "dmg": r.damage.duplicate()})
 	if not out.is_empty():

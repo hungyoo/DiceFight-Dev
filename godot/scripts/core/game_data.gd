@@ -1,6 +1,7 @@
 extends Node
 ## 遊戲資料與規則參數（自動載入，名稱 GameData）
 ## 資料放在 res://data/*.json，跟網頁版的 data/*.js 內容一致；要改數值就改 JSON。
+## 英文版時，文字會換成 data/lang/en.json 的內容（見 Lang）。
 
 # ====== 可調整參數 ======
 const HP := 50
@@ -44,6 +45,7 @@ const INT_KEYS := ["pts", "dmg", "block", "av", "hp", "atk", "def", "charge", "d
 
 
 func _init() -> void:
+	Lang.start()
 	load_all()
 
 
@@ -78,15 +80,27 @@ func load_all() -> void:
 	for k in HERO_SKILLS:
 		_ints(HERO_SKILLS[k])
 	HERO_USE_TEXT = s.hero_use_text
+	_translate(Lang.data())
+
+
+## 把資料裡的文字換成英文（只換顯示用的字，編號和數值不動）
+func _translate(en: Dictionary) -> void:
+	if en.is_empty():
+		return
+	for pair in [[CARD, en.cards], [ATTR, en.attr], [CHAR, en.characters], [SKILL, en.skills], [HERO_SKILLS, en.hero_skills]]:
+		for id in pair[1]:
+			pair[0][id].merge(pair[1][id], true)
+	OBS_TEXT.merge(en.obs_text, true)
+	HERO_USE_TEXT.merge(en.hero_use_text, true)
 
 
 ## 升冪技能說明，例如「傷害 +3」「下回合多抽 1 張」
 func asc_text(c: Dictionary) -> String:
 	match c.asc:
-		"none": return "無"
-		"draw": return "下回合多抽 %d 張" % c.av
-		"dmg": return "傷害 +%d" % c.av
-		"pts": return "點數預算 +%d" % c.av
+		"none": return tr("無")
+		"draw": return tr_n("下回合多抽 %d 張", "下回合多抽 %d 張", c.av) % c.av
+		"dmg": return tr("傷害 +%d") % c.av
+		"pts": return tr("點數預算 +%d") % c.av
 	return ""
 
 

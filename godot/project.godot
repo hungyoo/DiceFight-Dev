@@ -8,7 +8,7 @@ config_version=5
 config/name="DICE FIGHT"
 config/description="1v1 卡牌 + 骰子 + 猜拳格鬥（Godot 改寫版）"
 config/version="0.1.0"
-run/main_scene="res://scenes/main.tscn"
+run/main_scene="res://scenes/hub/hub.tscn"
 config/features=PackedStringArray("4.8")
 
 [display]

@@ -4,6 +4,7 @@ extends PanelContainer
 
 const FIST := {"✌️": "Scissors", "✋": "Paper", "✊": "Rock"}
 const FIST_IMG := "[img=42x40 region=28,42,100,95]res://art/UI/Battle/Battle_Stance_%s.webp[/img]"
+const FIST_BADGE := "[img=50x50]res://art/UI/Battle/Battle_Stance_%s.webp[/img]"   ## 白底用：整張徽章
 
 
 func show_card(id: String, defending := false) -> void:
@@ -14,16 +15,16 @@ func show_card(id: String, defending := false) -> void:
 	var at: Dictionary = GameData.ATTR[c.attr]
 	var parts := []
 	if defending:
-		parts = ["減傷 %d" % c.block, "減傷技能：" + c.bt]
+		parts = [tr("減傷 %d") % c.block, tr("減傷技能：") + c.bt]
 	else:
-		parts = ["傷害 %d" % c.dmg, "升冪：" + GameData.asc_text(c), "出牌技能：" + c.pt]
+		parts = [tr("傷害 %d") % c.dmg, tr("升冪：") + GameData.asc_text(c), tr("出牌技能：") + c.pt]
 	var t := "[color=#ffd400]%s[/color]  [bgcolor=%s][color=#141414] %s [/color][/bgcolor]　%s" % [
 		c.name, at.color, at.name, "　｜　".join(parts)]
 	$Text.text = with_fists(t)
 
 
-## 把文字裡的拳（表情符號）換成遊戲裡的圖，每台電腦看起來都一樣
-static func with_fists(t: String) -> String:
+## 把文字裡的拳（表情符號）換成遊戲裡的圖，每台電腦看起來都一樣。白底的地方 on_white 要填 true
+static func with_fists(t: String, on_white := false) -> String:
 	for f in FIST:
-		t = t.replace(f, FIST_IMG % FIST[f])
+		t = t.replace(f, (FIST_BADGE if on_white else FIST_IMG) % FIST[f])
 	return t

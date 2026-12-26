@@ -30,6 +30,8 @@ func _ready() -> void:
 		_home[c] = c.position
 	$Win/Panel.pivot_offset = $Win/Panel.size * Vector2(0.6, 0.3)
 	start.pivot_offset = start.size / 2.0
+	Lang.fit($Win/Start/Text, 0.7)
+	Lang.fit($Clear/Next/Text, 0.7)
 	$Clear/Title.pivot_offset = $Clear/Title.size * Vector2(0.5, 0.6)
 	$Clear/Next.pivot_offset = $Clear/Next.size / 2.0
 	for card: RewardCard in cards:
@@ -58,8 +60,9 @@ static func healed(hp: int) -> int:
 func show_win(monster_id: String, bg: Texture2D, hp: int, rewards: Array) -> void:
 	_open(win)
 	$Win/Background.texture = bg
-	$Win/Bar1.text = "擊敗" + GameData.CHAR[monster_id].name
-	$Win/Bar2.text = "HP 恢復   [color=%s]%d → %d[/color]" % [BLUE, hp, healed(hp)]
+	$Win/Bar1.text = tr("擊敗") + GameData.CHAR[monster_id].name
+	Lang.fit($Win/Bar1)
+	$Win/Bar2.text = tr("HP 恢復   [color=%s]%d → %d[/color]") % [BLUE, hp, healed(hp)]
 	for i in cards.size():
 		cards[i].visible = i < rewards.size()
 		if cards[i].visible:
@@ -74,8 +77,8 @@ func show_lose(monster_id: String) -> void:
 	var m: Dictionary = GameData.CHAR[monster_id]
 	$Lose/Box/Monster.texture = load(StoryData.MONSTER_ART[monster_id])
 	$Lose/Box/Monster.material = glow if monster_id == "m_cloud" else null
-	$Lose/Box/Line.text = "赤羽倒在了%s面前。" % m.name
-	$Lose/Box/Habit/Text.text = CardInfo.with_fists("[center]%s的習性：%s[/center]" % [m.name, m.desc])
+	$Lose/Box/Line.text = tr("赤羽倒在了%s面前。") % m.name
+	$Lose/Box/Habit/Text.text = CardInfo.with_fists(tr("[center]%s的習性：%s[/center]") % [m.name, m.desc])
 
 
 func show_clear(bg: Texture2D) -> void:

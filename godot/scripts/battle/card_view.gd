@@ -27,6 +27,7 @@ func setup(id: String) -> void:
 	$Pts.text = str(c.pts)
 	$Pts.add_theme_color_override("font_color", PTS_COLOR[c.pts])
 	$Name.text = c.name
+	Lang.fit($Name)
 	$Dmg.text = str(c.dmg)
 	$Block.text = str(c.block)
 

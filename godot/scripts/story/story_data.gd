@@ -16,7 +16,24 @@ static var _data: Dictionary = {}
 static func data() -> Dictionary:
 	if _data.is_empty():
 		_data = JSON.parse_string(FileAccess.get_file_as_string(PATH))
+		_translate(Lang.data())
 	return _data
+
+
+## 換語言後重讀
+static func reload() -> void:
+	_data = {}
+
+
+## 只換顯示用的字；背景、表情、跳轉這些欄位程式要用，保持中文
+static func _translate(en: Dictionary) -> void:
+	if en.is_empty():
+		return
+	for line in _data.prologue:
+		line.text = en.story.get(line.id, line.text)
+		line.scene = line.scene.replace("序章", "Prologue")
+	for who in en.speakers:
+		_data.speakers[who].merge(en.speakers[who], true)
 
 
 static func lines() -> Array:

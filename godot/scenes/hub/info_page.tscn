@@ -1,0 +1,162 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/hub/info_page.gd" id="script"]
+[ext_resource type="FontVariation" path="res://art/Font/NotoSansTC_Black.tres" id="black"]
+
+[sub_resource type="StyleBoxFlat" id="box"]
+content_margin_left = 30.0
+content_margin_top = 24.0
+content_margin_right = 30.0
+content_margin_bottom = 28.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.86, 0.86, 0.84, 1)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+
+[sub_resource type="StyleBoxFlat" id="back"]
+content_margin_left = 40.0
+content_margin_top = 18.0
+content_margin_right = 40.0
+content_margin_bottom = 18.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.08, 0.08, 0.08, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="back_hover"]
+content_margin_left = 40.0
+content_margin_top = 18.0
+content_margin_right = 40.0
+content_margin_bottom = 18.0
+bg_color = Color(1, 0.83, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.08, 0.08, 0.08, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="bar"]
+content_margin_left = 9.0
+content_margin_right = 9.0
+bg_color = Color(0, 0, 0, 0.08)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="StyleBoxFlat" id="grab"]
+bg_color = Color(0.42, 0.25, 0.63, 0.8)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="Theme" id="theme"]
+InfoBox/styles/panel = SubResource("box")
+VScrollBar/styles/grabber = SubResource("grab")
+VScrollBar/styles/grabber_highlight = SubResource("grab")
+VScrollBar/styles/grabber_pressed = SubResource("grab")
+VScrollBar/styles/scroll = SubResource("bar")
+
+[node name="InfoPage" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 2560.0
+offset_bottom = 1440.0
+theme = SubResource("theme")
+script = ExtResource("script")
+
+[node name="Bg" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 2560.0
+offset_bottom = 1440.0
+mouse_filter = 2
+color = Color(0.957, 0.957, 0.941, 1)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 102.0
+offset_top = 48.0
+offset_right = 1500.0
+offset_bottom = 176.0
+theme_override_colors/font_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_fonts/font = ExtResource("black")
+theme_override_font_sizes/font_size = 80
+text = "遊戲規則"
+vertical_alignment = 1
+
+[node name="Back" type="Button" parent="."]
+layout_mode = 0
+offset_left = 2130.0
+offset_top = 66.0
+offset_right = 2430.0
+offset_bottom = 158.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_colors/font_hover_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_colors/font_pressed_color = Color(0.08, 0.08, 0.08, 1)
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("back")
+theme_override_styles/hover = SubResource("back_hover")
+theme_override_styles/pressed = SubResource("back_hover")
+text = "返回主畫面"
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+layout_mode = 0
+offset_left = 102.0
+offset_top = 196.0
+offset_right = 2476.0
+offset_bottom = 1440.0
+horizontal_scroll_mode = 0
+
+[node name="Box" type="VBoxContainer" parent="Scroll"]
+custom_minimum_size = Vector2(2328, 0)
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="Intro" type="Label" parent="Scroll/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.33, 0.33, 0.37, 1)
+theme_override_font_sizes/font_size = 32
+autowrap_mode = 3
+
+[node name="Columns" type="HBoxContainer" parent="Scroll/Box"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="A" type="VBoxContainer" parent="Scroll/Box/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 30
+
+[node name="B" type="VBoxContainer" parent="Scroll/Box/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 30
+
+[node name="C" type="VBoxContainer" parent="Scroll/Box/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 30
+
+[node name="Bottom" type="Control" parent="Scroll/Box"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+mouse_filter = 2

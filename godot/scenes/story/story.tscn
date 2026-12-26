@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/audio/sound_button.gd" id="sound"]
 [ext_resource type="Script" path="res://scripts/story/story_screen.gd" id="script"]
 [ext_resource type="Texture2D" path="res://art/UI/Story/Story_BG_Street.webp" id="bg"]
 [ext_resource type="Texture2D" path="res://art/UI/Story/Story_TextBox.webp" id="box"]
@@ -407,6 +408,17 @@ theme_override_constants/separation = 30
 layout_mode = 2
 theme_override_font_sizes/font_size = 54
 text = "選單"
+
+[node name="Sound" type="Button" parent="Overlay/Menu/Panel/Box"]
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 42
+theme_override_styles/normal = SubResource("mbtn")
+theme_override_styles/hover = SubResource("mbtn_hover")
+theme_override_styles/pressed = SubResource("mbtn")
+alignment = 0
+script = ExtResource("sound")
 
 [node name="Home" type="Button" parent="Overlay/Menu/Panel/Box"]
 layout_mode = 2

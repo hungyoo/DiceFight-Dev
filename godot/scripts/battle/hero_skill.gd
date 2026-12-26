@@ -59,9 +59,9 @@ func cast(g: Battle) -> bool:
 ## 不能發動的原因（可以發動時是空字串）
 func why_not(g: Battle) -> String:
 	if active(g.round_no):
-		return "發動中，還剩 %d 回合" % left(g.round_no)
+		return tr_n("發動中，還剩 %d 回合", "發動中，還剩 %d 回合", left(g.round_no)) % left(g.round_no)
 	if not full():
-		return "計量表回復中（%d/%d）" % [charge, data.charge]
+		return tr("計量表回復中（%d/%d）") % [charge, data.charge]
 	if can_use(g):
 		return ""
-	return "、".join(data.use.map(func(u): return GameData.HERO_USE_TEXT[u])) + "才能發動"
+	return tr("%s才能發動") % tr("、").join(data.use.map(func(u): return GameData.HERO_USE_TEXT[u]))

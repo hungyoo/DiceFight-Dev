@@ -60,7 +60,15 @@
   - `game_data.gd`（自動載入 `GameData`）：讀 JSON、規則參數、TYPES
   - `battle.gd`（`Battle`）：戰鬥流程，phase 依序 CHOOSE → ROLLED → PLAY → BLOCK → RESOLVE → ROUND_END（或 GAME_OVER）
   - `fighter.gd`（`Fighter`）、`battle_ai.gd`（`BattleAI`）、`dice.gd`（`Dice`）
-- `scenes/main.tscn`：目前的起始畫面（環境測試）。`scenes/battle/battle.tscn`：戰鬥畫面（程式在 `scripts/battle/`）。`scenes/dev/battle_dev.tscn`：戰鬥測試（可選怪物、血量、技能，F1 收放測試選單）。`scenes/dev/battle_sim.tscn`：開發用的文字版規則試玩。
+- `scenes/hub/hub.tscn`：主畫面，遊戲從這裡開始（程式在 `scripts/hub/`；左下角「測試」按鈕是 `scripts/dev/dev_menu.gd`，正式匯出後不會出現）。`scenes/main.tscn`：舊的起始畫面，只負責轉到主畫面。`scenes/battle/battle.tscn`：戰鬥畫面（程式在 `scripts/battle/`）。`scenes/dev/battle_dev.tscn`：戰鬥測試（可選怪物、血量、技能，F1 收放測試選單）。`scenes/dev/battle_sim.tscn`：開發用的文字版規則試玩。
+- 卡牌資料與規則頁：`scenes/hub/info_page.tscn`、`scripts/hub/info_page.gd`。規則文字已照現在的遊戲改寫，跟網頁版規則頁不同；**改了戰鬥規則，這裡的說明也要跟著改**。
+- 存檔：`scripts/story/story_run.gd`，每換一句劇情就寫到 `user://save.json`（Windows 在 `%APPDATA%\Godot\app_userdata\DICE FIGHT\`）。戰鬥中途不存，回來從那場開打前繼續；從「測試」按鈕開始的不寫存檔。
+- 語言：`scripts/lang/lang.gd`（`Lang`），在主畫面的設定切換，記在 `user://settings.cfg`；沒選過就看電腦語言。
+  - 卡片、角色、技能、劇情的英文：`data/lang/en.json`，由網頁版 `data/lang/en.js` 轉出來。**改了英文後重跑**：`godot --headless --path godot -s res://tests/tools/export_lang.gd -- <en.js 完整路徑>`（加 `--check` 只比對）。
+  - 介面文字的英文：直接改 `data/lang/en_ui.json`（中文 → 英文）。規則頁中英文都在 `scripts/hub/rules_text.gd`，**兩份要一起改**。
+  - 新增介面文字：場景裡直接寫中文、程式用 `tr("中文 %d")`，再到 `en_ui.json` 補英文，`%d`、`%s` 的順序要一樣。英文可能太長的地方，換字後呼叫 `Lang.fit(標籤)` 自動縮小。
+  - 程式不要拿角色名稱、類別這類「會被翻譯的文字」來判斷，要用編號（例如 `m_lord`）。
+- 聲音：`scripts/audio/sound.gd`（`Sound.music("battle")`、`Sound.sfx("hit")`），聲音檔在 `audio/`，由網頁版 `systems/audio.js` 算出來。**改了網頁版的音樂或音效後重跑**：`powershell -ExecutionPolicy Bypass -File godot\tests\tools\render_audio.ps1`。預設開啟，開關記在 `user://settings.cfg`。
 - `art/`：從網頁版複製來的美術圖，**新圖兩邊都要放**。
 
 #### 測試
@@ -80,8 +88,8 @@
 | 2 | 遊戲資料、戰鬥規則、電腦 AI、規則比對測試、文字版試玩 | ✅ 完成 |
 | 3 | 戰鬥畫面：手牌、猜拳、出牌、結算、攻擊特效；主角技能「觀察」、輔助技能「洞悉」「預判」、魔王變身 | ✅ 完成 |
 | 4 | 劇情對話、對戰前畫面、勝利與通關畫面 | ✅ 完成 |
-| 5 | 主畫面、存檔、音效、英文版（tr()）、卡牌與規則頁 | ⬜ 下一步 |
-| 6 | 匯出 Windows 執行檔（專案設定要打開 include_text_server_data，中文換行才不會讓標點跑到行首）、試玩 | ⬜ |
+| 5 | 主畫面、存檔、音效、英文版（tr()）、卡牌與規則頁 | ✅ 完成 |
+| 6 | 匯出 Windows 執行檔（專案設定要打開 include_text_server_data，中文換行才不會讓標點跑到行首）、試玩 | ⬜ 下一步 |
 
 刻意沒搬的：舊版四位角色輪流上場的換人規則（劇情模式只有赤羽一人出戰）。
 

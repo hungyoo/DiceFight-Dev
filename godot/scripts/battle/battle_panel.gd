@@ -42,8 +42,8 @@ func show_history(g: Battle) -> void:
 	history.show()
 	show()
 	var rounds: Array = g.history.filter(func(e): return e is Dictionary)   # 最新的在最前面
-	$History/Box/Note.text = "還沒有紀錄。" if rounds.is_empty() else \
-		"猜拳歷程（上：%s／下：%s，黃底為進攻方）　點下面的回合可以展開細節" % [g.P[0].label, g.P[1].label]
+	$History/Box/Note.text = tr("還沒有紀錄。") if rounds.is_empty() else \
+		tr("猜拳歷程（上：%s／下：%s，黃底為進攻方）　點下面的回合可以展開細節") % [g.P[0].label, g.P[1].label]
 	for box in [strip, log_box]:
 		for c in box.get_children():
 			c.free()
@@ -87,7 +87,7 @@ func _strip_cell(e: Dictionary) -> Control:
 ## 一回合的紀錄：一行摘要，點了展開詳細過程
 func _add_round(e: Dictionary, g: Battle) -> void:
 	var side := func(i: int) -> String:
-		return "%s　攻擊 %d／減傷 %d／受到 %d" % [g.P[i].label, e.atk[i], e.blk[i], e.dmg[i]]
+		return tr("%s　攻擊 %d／減傷 %d／受到 %d") % [g.P[i].label, e.atk[i], e.blk[i], e.dmg[i]]
 	var b := Button.new()
 	b.toggle_mode = true
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -109,10 +109,11 @@ func _add_round(e: Dictionary, g: Battle) -> void:
 	d.fit_content = true
 	d.scroll_active = false
 	d.mouse_filter = MOUSE_FILTER_IGNORE
+	d.texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	d.add_theme_font_size_override("normal_font_size", 32)
 	d.add_theme_color_override("default_color", Color("333333"))
 	var roll := " vs ".join(e.roll.map(func(r): return "%s %d" % [GameData.TYPES[r.stance].label, r.point]))
-	d.text = CardInfo.with_fists("[color=#777777]%s・HP %d : %d[/color]\n%s" % [roll, e.hp[0], e.hp[1], "\n".join(e.lines)])
+	d.text = CardInfo.with_fists("[color=#777777]%s・HP %d : %d[/color]\n%s" % [roll, e.hp[0], e.hp[1], "\n".join(e.lines)], true)
 	var toggle := func(on: bool):
 		_open_rounds[e.round_no] = on
 		d.visible = on

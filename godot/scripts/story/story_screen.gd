@@ -5,7 +5,7 @@ extends Control
 
 signal line_shown(index: int)
 
-const HOME := "res://scenes/main.tscn"
+const HOME := "res://scenes/hub/hub.tscn"
 const BATTLE := preload("res://scenes/battle/battle.tscn")
 const TYPE_SPEED := 50.0   ## 每秒顯示幾個字
 const AUTO_BASE := 1.4         ## 自動播放：整句顯示完後等幾秒
@@ -13,6 +13,8 @@ const AUTO_PER_CHAR := 0.045  ## 句子越長等越久
 const AUTO_ON := Color("ffd400")
 const TEXT_INK := Color("1d1726")
 const NARRATOR_INK := Color("3a3245")
+const TEXT_TOP := 109.0
+const LINE3_UP := 24.0
 
 static var start_index := 0   ## 從第幾句開始（起始畫面設定）
 
@@ -60,6 +62,7 @@ func _ready() -> void:
 	var bob := icon.create_tween().set_loops().set_trans(Tween.TRANS_SINE)
 	bob.tween_property(icon, "position:y", 9.0, 0.5)
 	bob.tween_property(icon, "position:y", 0.0, 0.5)
+	Sound.music("story")
 	show_line(start_index, true)
 
 
@@ -82,6 +85,8 @@ func _process(delta: float) -> void:
 
 func show_line(i: int, first := false) -> void:
 	index = i
+	StoryRun.index = i
+	StoryRun.save()
 	var line: Dictionary = StoryData.lines()[i]
 	var who := StoryData.speaker(line.who)
 	background.texture = StoryData.background(line)
@@ -92,6 +97,7 @@ func show_line(i: int, first := false) -> void:
 		$Box/NameTag/Fill.color = Color(who.color)
 		$Box/NameTag/Name.text = who.name
 	text.text = line.text
+	text.position.y = TEXT_TOP - (LINE3_UP if text.get_line_count() > 2 else 0.0)   # 三行時往上移一點，不貼著下框
 	text.add_theme_color_override("font_color", NARRATOR_INK if who.is_empty() else TEXT_INK)
 	fight_hint.visible = StoryData.battle_of(line) != ""
 	text.visible_characters = 0
@@ -110,6 +116,9 @@ func advance() -> void:
 		vs.open(StoryData.battle_of(StoryData.lines()[index]), background.texture)
 	elif StoryData.is_end(index):
 		set_auto(false)
+		StoryRun.done = true
+		StoryRun.cleared = true
+		StoryRun.save()
 		result.show_end(StoryData.data().survey_url)
 	else:
 		show_line(index + 1)
@@ -203,7 +212,7 @@ func _on_battle_finished(winner) -> void:
 		result.show_lose(monster)   # StoryRun.hp 還是進場時的數字，重打就用它
 		return
 	StoryRun.hp = left
-	if GameData.CHAR[monster].cls == "魔王":
+	if monster == "m_lord":
 		result.show_clear(background.texture)
 	else:
 		result.show_win(monster, background.texture, left, ResultScreen.draw_rewards(StoryRun.owned))
@@ -219,6 +228,7 @@ func _on_reward_taken(skill_id: String) -> void:
 
 func _next_after_battle() -> void:
 	_show_story(true)
+	Sound.music("story")   # 勝利畫面還是戰鬥音樂，回到對話才換
 	show_line(index + 1, true)
 
 

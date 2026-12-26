@@ -1,0 +1,457 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/hub/info_page.tscn" id="page"]
+[ext_resource type="Script" path="res://scripts/audio/sound_button.gd" id="sound"]
+[ext_resource type="Script" path="res://scripts/lang/lang_row.gd" id="lang"]
+[ext_resource type="Script" path="res://scripts/hub/hub_screen.gd" id="script"]
+[ext_resource type="Script" path="res://scripts/dev/dev_menu.gd" id="dev"]
+[ext_resource type="Texture2D" path="res://art/UI/Story/Story_BG_Street.webp" id="bg"]
+[ext_resource type="Texture2D" path="res://art/UI/Story/Story_BG_Void.webp" id="void"]
+[ext_resource type="Texture2D" path="res://art/Character/RedWind/RedWind_Fight.webp" id="hero"]
+[ext_resource type="Texture2D" path="res://art/UI/Hub/Hub_ChapterFrame.webp" id="frame"]
+[ext_resource type="Texture2D" path="res://art/UI/Hub/Hub_Btn_Levels.webp" id="levels"]
+[ext_resource type="Texture2D" path="res://art/UI/Hub/Hub_Btn_Cards.webp" id="cards"]
+[ext_resource type="Texture2D" path="res://art/UI/Hub/Hub_Btn_Rules.webp" id="rules"]
+[ext_resource type="Texture2D" path="res://art/UI/Story/VS_Start.webp" id="go"]
+[ext_resource type="Texture2D" path="res://art/UI/Story/Story_Btn_Settings.webp" id="gear"]
+[ext_resource type="FontVariation" path="res://art/Font/NotoSansTC_Black.tres" id="black"]
+
+[sub_resource type="Gradient" id="shade"]
+offsets = PackedFloat32Array(0, 0.7)
+colors = PackedColorArray(0, 0, 0, 0.6, 0, 0, 0, 0.13)
+
+[sub_resource type="GradientTexture2D" id="shade_tex"]
+gradient = SubResource("shade")
+width = 1185
+height = 660
+
+[sub_resource type="StyleBoxFlat" id="mbox"]
+content_margin_left = 60.0
+content_margin_top = 48.0
+content_margin_right = 60.0
+content_margin_bottom = 48.0
+bg_color = Color(0.078, 0.067, 0.11, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 36
+corner_radius_top_right = 36
+corner_radius_bottom_right = 36
+corner_radius_bottom_left = 36
+
+[sub_resource type="StyleBoxFlat" id="mbtn"]
+content_margin_left = 36.0
+content_margin_top = 24.0
+content_margin_right = 36.0
+content_margin_bottom = 24.0
+bg_color = Color(0.165, 0.137, 0.212, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 0.33)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="mbtn_hover"]
+content_margin_left = 36.0
+content_margin_top = 24.0
+content_margin_right = 36.0
+content_margin_bottom = 24.0
+bg_color = Color(0.227, 0.188, 0.282, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 0.33)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="toast"]
+content_margin_left = 54.0
+content_margin_top = 30.0
+content_margin_right = 54.0
+content_margin_bottom = 30.0
+bg_color = Color(0.078, 0.067, 0.11, 0.95)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.725, 0.651, 1, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[node name="Hub" type="Control"]
+texture_filter = 4
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("script")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 2560.0
+offset_bottom = 1440.0
+mouse_filter = 2
+texture = ExtResource("bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Hero" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -192.0
+offset_top = 208.0
+offset_right = 1726.0
+offset_bottom = 2307.0
+mouse_filter = 2
+texture = ExtResource("hero")
+expand_mode = 1
+
+[node name="Frame" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1353.0
+offset_top = 177.0
+offset_right = 2538.0
+offset_bottom = 837.0
+mouse_filter = 2
+texture = ExtResource("frame")
+expand_mode = 1
+
+[node name="Chapter" type="Control" parent="."]
+layout_mode = 0
+offset_left = 1353.0
+offset_top = 177.0
+offset_right = 2538.0
+offset_bottom = 837.0
+mouse_filter = 2
+
+[node name="Picture" type="Polygon2D" parent="Chapter"]
+texture = ExtResource("void")
+polygon = PackedVector2Array(104, 60, 1113, 36, 1085, 553, 1045, 588, 101, 608, 70, 578)
+
+[node name="Shade" type="Polygon2D" parent="Chapter"]
+texture = SubResource("shade_tex")
+polygon = PackedVector2Array(104, 60, 1113, 36, 1085, 553, 1045, 588, 101, 608, 70, 578)
+uv = PackedVector2Array(104, 60, 1113, 36, 1085, 553, 1045, 588, 101, 608, 70, 578)
+
+[node name="Title" type="Label" parent="Chapter"]
+layout_mode = 0
+offset_left = 157.0
+offset_top = 70.0
+offset_right = 1057.0
+offset_bottom = 190.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/font = ExtResource("black")
+theme_override_font_sizes/font_size = 87
+text = "序章 裂隙之境"
+vertical_alignment = 1
+
+[node name="Intro" type="Label" parent="Chapter"]
+layout_mode = 0
+offset_left = 162.0
+offset_top = 200.0
+offset_right = 1062.0
+offset_bottom = 260.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.87)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/shadow_outline_size = 10
+theme_override_font_sizes/font_size = 39
+text = "平凡的傍晚，你墜入了黑暗虛無…"
+vertical_alignment = 1
+
+[node name="Progress" type="Label" parent="Chapter"]
+visible = false
+layout_mode = 0
+offset_left = 162.0
+offset_top = 262.0
+offset_right = 1062.0
+offset_bottom = 316.0
+theme_override_colors/font_color = Color(1, 0.831, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.6)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/shadow_outline_size = 10
+theme_override_font_sizes/font_size = 36
+text = "進度"
+vertical_alignment = 1
+
+[node name="Levels" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1452.0
+offset_top = 683.0
+offset_right = 1837.0
+offset_bottom = 814.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("levels")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Text" type="Label" parent="Levels"]
+layout_mode = 0
+offset_left = -12.0
+offset_top = 0.0
+offset_right = 373.0
+offset_bottom = 131.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("black")
+theme_override_font_sizes/font_size = 58
+text = "其他關卡"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Go" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 2045.0
+offset_top = 638.0
+offset_right = 2442.0
+offset_bottom = 831.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("go")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Text" type="Label" parent="Go"]
+layout_mode = 0
+offset_left = -6.0
+offset_top = 0.0
+offset_right = 391.0
+offset_bottom = 193.0
+theme_override_colors/font_color = Color(0.078, 0.078, 0.078, 1)
+theme_override_fonts/font = ExtResource("black")
+theme_override_font_sizes/font_size = 61
+text = "出發!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cards" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1600.0
+offset_top = 1293.0
+offset_right = 2029.0
+offset_bottom = 1422.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("cards")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Text" type="Label" parent="Cards"]
+layout_mode = 0
+offset_left = -12.0
+offset_top = 0.0
+offset_right = 417.0
+offset_bottom = 129.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("black")
+theme_override_font_sizes/font_size = 58
+text = "卡牌資料"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Rules" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 2048.0
+offset_top = 1292.0
+offset_right = 2471.0
+offset_bottom = 1421.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("rules")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Text" type="Label" parent="Rules"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 0.0
+offset_right = 435.0
+offset_bottom = 129.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("black")
+theme_override_font_sizes/font_size = 58
+text = "規則"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Gear" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 2394.0
+offset_top = 39.0
+offset_right = 2545.0
+offset_bottom = 145.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("gear")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Version" type="Label" parent="."]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 1368.0
+offset_right = 336.0
+offset_bottom = 1424.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.69)
+theme_override_fonts/font = ExtResource("black")
+theme_override_font_sizes/font_size = 39
+text = "v0.1.0"
+vertical_alignment = 1
+
+[node name="DevMenu" type="Control" parent="."]
+layout_mode = 0
+offset_left = 230.0
+offset_top = 1358.0
+offset_right = 390.0
+offset_bottom = 1428.0
+mouse_filter = 2
+script = ExtResource("dev")
+
+[node name="Toast" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 1050.0
+offset_top = 570.0
+offset_right = 1510.0
+offset_bottom = 700.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("toast")
+
+[node name="Text" type="Label" parent="Toast"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+text = "其他關卡即將開放"
+horizontal_alignment = 1
+
+[node name="Settings" type="Control" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 2560.0
+offset_bottom = 1440.0
+
+[node name="Bg" type="ColorRect" parent="Settings"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 2560.0
+offset_bottom = 1440.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.67)
+
+[node name="Panel" type="PanelContainer" parent="Settings"]
+layout_mode = 0
+offset_left = 855.0
+offset_top = 492.0
+offset_right = 1705.0
+offset_bottom = 947.0
+theme_override_styles/panel = SubResource("mbox")
+
+[node name="Box" type="VBoxContainer" parent="Settings/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Title" type="Label" parent="Settings/Panel/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 54
+text = "設定"
+
+[node name="Sound" type="Button" parent="Settings/Panel/Box"]
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 42
+theme_override_styles/normal = SubResource("mbtn")
+theme_override_styles/hover = SubResource("mbtn_hover")
+theme_override_styles/pressed = SubResource("mbtn")
+alignment = 0
+script = ExtResource("sound")
+
+[node name="Lang" type="HBoxContainer" parent="Settings/Panel/Box"]
+layout_mode = 2
+theme_override_constants/separation = 24
+script = ExtResource("lang")
+
+[node name="Icon" type="Label" parent="Settings/Panel/Box/Lang"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+text = "🌐"
+
+[node name="Zh" type="Button" parent="Settings/Panel/Box/Lang"]
+auto_translate_mode = 2
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 42
+theme_override_styles/normal = SubResource("mbtn")
+theme_override_styles/hover = SubResource("mbtn_hover")
+theme_override_styles/pressed = SubResource("mbtn")
+text = "中文"
+
+[node name="En" type="Button" parent="Settings/Panel/Box/Lang"]
+auto_translate_mode = 2
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 42
+theme_override_styles/normal = SubResource("mbtn")
+theme_override_styles/hover = SubResource("mbtn_hover")
+theme_override_styles/pressed = SubResource("mbtn")
+text = "English"
+
+[node name="Restart" type="Button" parent="Settings/Panel/Box"]
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 42
+theme_override_styles/normal = SubResource("mbtn")
+theme_override_styles/hover = SubResource("mbtn_hover")
+theme_override_styles/pressed = SubResource("mbtn")
+text = "從頭開始序章"
+alignment = 0
+
+[node name="Quit" type="Button" parent="Settings/Panel/Box"]
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 42
+theme_override_styles/normal = SubResource("mbtn")
+theme_override_styles/hover = SubResource("mbtn_hover")
+theme_override_styles/pressed = SubResource("mbtn")
+text = "結束遊戲"
+alignment = 0
+
+[node name="Close" type="Button" parent="Settings/Panel/Box"]
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 42
+theme_override_styles/normal = SubResource("mbtn")
+theme_override_styles/hover = SubResource("mbtn_hover")
+theme_override_styles/pressed = SubResource("mbtn")
+text = "關閉"
+alignment = 0
+
+[node name="Page" parent="." instance=ExtResource("page")]
+visible = false
+layout_mode = 0

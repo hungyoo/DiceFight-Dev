@@ -41,8 +41,11 @@ func open(monster_id: String, bg: Texture2D) -> void:
 	$MonsterName.text = TITLE % [m.name, str(m.hp)]
 	$HeroTrait/Text.text = a.trait
 	$MonsterTrait/Text.text = m.trait
-	$HeroDesc.text = CardInfo.with_fists(a.desc)
-	$MonsterDesc.text = CardInfo.with_fists(m.desc)
+	Lang.fit($HeroTrait/Text, 0.9)
+	Lang.fit($MonsterTrait/Text, 0.9)
+	$HeroDesc.text = CardInfo.with_fists(a.desc, true)
+	$MonsterDesc.text = CardInfo.with_fists(m.desc, true)
+	Lang.fit($Start/Text, 0.7)
 	_build_tags()
 	show()
 	_play()
@@ -62,10 +65,11 @@ func _build_tags() -> void:
 		t.mouse_exited.connect(tip.hide)
 		t.show()
 		$Skills.add_child(t)
+		Lang.fit(t.get_node("Text"), 0.9)
 
 
 func _show_tip(tag: Control, skill: Dictionary) -> void:
-	$Tip/Text.text = "[color=#ffd400]輔助技能「%s」[/color]\n%s（本關持續生效）" % [skill.name, skill.desc]
+	$Tip/Text.text = tr("[color=#ffd400]輔助技能「%s」[/color]\n%s（本關持續生效）") % [skill.name, skill.desc]
 	tip.show()
 	await get_tree().process_frame   # 等文字排好，才知道框有多高
 	tip.position = Vector2(tag.global_position.x, tag.global_position.y - tip.size.y - 12)

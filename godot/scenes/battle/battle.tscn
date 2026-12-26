@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/audio/sound_button.gd" id="sound"]
 [ext_resource type="Script" path="res://scripts/battle/battle_screen.gd" id="script"]
 [ext_resource type="Script" path="res://scripts/battle/eye_icon.gd" id="eye"]
 [ext_resource type="FontVariation" path="res://art/Font/NotoSansTC_Black.tres" id="black"]
@@ -1815,6 +1816,16 @@ theme_override_colors/font_color = Color(0.08, 0.08, 0.08, 1)
 theme_override_font_sizes/font_size = 60
 text = "選單"
 horizontal_alignment = 1
+
+[node name="Sound" type="Button" parent="Panel/Menu/Box"]
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 46
+theme_override_styles/normal = SubResource("pbtn")
+theme_override_styles/hover = SubResource("pbtn_hover")
+theme_override_styles/pressed = SubResource("pbtn")
+script = ExtResource("sound")
 
 [node name="Resume" type="Button" parent="Panel/Menu/Box"]
 layout_mode = 2
