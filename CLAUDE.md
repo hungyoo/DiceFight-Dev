@@ -70,6 +70,10 @@
   - 程式不要拿角色名稱、類別這類「會被翻譯的文字」來判斷，要用編號（例如 `m_lord`）。
 - 聲音：`scripts/audio/sound.gd`（`Sound.music("battle")`、`Sound.sfx("hit")`），聲音檔在 `audio/`，由網頁版 `systems/audio.js` 算出來。**改了網頁版的音樂或音效後重跑**：`powershell -ExecutionPolicy Bypass -File godot\tests\tools\render_audio.ps1`。預設開啟，開關記在 `user://settings.cfg`。
 - `art/`：從網頁版複製來的美術圖，**新圖兩邊都要放**。
+- 全螢幕：`scripts/window/screen_mode.gd`（自動載入 `ScreenMode`），F11 或主畫面設定切換，記在 `user://settings.cfg`，預設視窗。在 Godot 裡用「內嵌」方式執行時不能切換，要改成獨立視窗。
+- 圖示：`icon.png`（視窗）、`icon.ico`（執行檔），暫用赤羽頭像，只有 Godot 版用得到，網頁版不用放。
+- 匯出：設定在 `export_presets.cfg`（預設組「Windows」），測試檔已排除；需要先裝 Godot 4.8 的匯出範本。命令列要用**沒有 console 的** Godot 執行檔（檔名有空白）：`godot --headless --path godot --export-release Windows "D:\Project\DiceFight-Build\DICE FIGHT.exe"`。執行檔放在專案外面的 `D:\Project\DiceFight-Build`，不要進 Git。匯出時如果出現錯誤，修好後要先刪掉 `godot/.godot/exported` 再匯出，不然會沿用壞掉的快取，而且不會有錯誤訊息。**改版本號要改兩個地方**：`project.godot` 的 `config/version`、`export_presets.cfg` 的 `file_version` 和 `product_version`。
+- 打包給別人試玩：匯出後執行 `powershell -ExecutionPolicy Bypass -File godot\release\pack.ps1`，會在 `D:\Project\DiceFight-Build` 產生 `DICE_FIGHT_v版本_Windows.zip`（執行檔＋玩法說明＋授權聲明）。說明文字在 `godot/release/`，**改了玩法、按鍵或存檔方式，玩法說明的中英文都要跟著改**；加了別人做的字型、音樂或圖，要補進授權聲明。版本號不一致會停下來。
 
 #### 測試
 

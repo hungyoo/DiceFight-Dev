@@ -79,6 +79,7 @@ func show_lose(monster_id: String) -> void:
 	$Lose/Box/Monster.material = glow if monster_id == "m_cloud" else null
 	$Lose/Box/Line.text = tr("赤羽倒在了%s面前。") % m.name
 	$Lose/Box/Habit/Text.text = CardInfo.with_fists(tr("[center]%s的習性：%s[/center]") % [m.name, m.desc])
+	$Lose/Box/Tip.visible = monster_id == "m_lord"   # 一次只出一張牌很難打贏魔王
 
 
 func show_clear(bg: Texture2D) -> void:

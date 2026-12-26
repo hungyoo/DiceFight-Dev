@@ -25,6 +25,9 @@
 	"關閉": "Close",
 	"🔇 音樂與音效：關（點一下開啟）": "🔇 Music & SFX: Off (click to turn on)",
 	"🔊 音樂與音效：開（點一下關閉）": "🔊 Music & SFX: On (click to turn off)",
+	"🖥️ 全螢幕：關（F11 切換）": "🖥️ Full Screen: Off (F11)",
+	"🖥️ 全螢幕：開（F11 切換）": "🖥️ Full Screen: On (F11)",
+	"🖥️ 全螢幕：在 Godot 內嵌執行時不能切換": "🖥️ Full Screen: unavailable while embedded in Godot",
 
 	"卡牌資料": "Cards",
 	"遊戲規則": "Game Rules",
@@ -51,6 +54,7 @@
 	"戰鬥失敗": "Battle Lost",
 	"赤羽倒在了%s面前。": "Red Wing fell before the %s.",
 	"[center]%s的習性：%s[/center]": "[center]%s's habit: %s[/center]",
+	"試試照 1→2→3 的順序出牌，升冪能打出更高的傷害。": "Try playing cards in the order 1→2→3. Chains deal much more damage.",
 	"再挑戰一次": "Try Again",
 	"剛剛真是千鈞一髮，不是嗎？": "That was a close call, wasn't it?",
 	"下一關": "Next",
@@ -118,8 +122,10 @@
 
 	"牠好像很愛出 ✊……出 ✋ 就能克制牠，成為[y]進攻方[/y]！": "It seems to love throwing ✊… Throw ✋ to beat it and become the [y]attacker[/y]!",
 	"看穿對手的出拳習慣，就能一直壓制牠。手上的牌也可以當作選拳參考。": "Read the opponent's habits and you can keep it pinned down. Your hand can also help you pick a fist.",
+	"猜不到牠要出什麼嗎？點左上角的[y]眼睛[/y]發動「[y]%s[/y]」，接下來 %d 回合都能看穿牠的拳！": "Not sure what it will throw? Click the [y]eye[/y] at the top left to use [y]%s[/y] and see its fists for %d rounds!",
 	"點數骰決定這回合能出幾點的牌。依序點選手牌，排成 [y]1→2[/y]、[y]2→3[/y] 或 [y]1→2→3[/y] 的升冪會觸發技能！": "The point die sets how many points of cards you can play. Click cards in order: a Chain of [y]1→2[/y], [y]2→3[/y] or [y]1→2→3[/y] triggers skills!",
 	"被克制了，這回合我們是[y]防守方[/y]。別慌，可以依升冪順序出牌來[y]減傷[/y]，減傷會累加。": "We got beaten. This round we're the [y]defender[/y]. Don't panic: play cards in a Chain to [y]block[/y], and Block adds up.",
+	"出一樣的拳，但點數比較小，這回合我們是[y]防守方[/y]。別慌，可以依升冪順序出牌來[y]減傷[/y]，減傷會累加。": "Same fist, but we rolled lower. This round we're the [y]defender[/y]. Don't panic: play cards in a Chain to [y]block[/y], and Block adds up.",
 	"看看雙方各受到多少傷害。準備好就進入下一回合。": "Check how much damage each side took. When you're ready, go to the next round.",
 	"小心！牠的型態改變了，或許出拳的規則也變了。": "Careful! Its form changed. Its fist pattern may have changed too.",
 

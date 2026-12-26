@@ -343,12 +343,15 @@ func _tutor_text() -> String:
 	if not _setup.get("tutorial", g.P[1].char_id == "m_cloud"):
 		return ""
 	if g.phase == "CHOOSE":
+		if g.round_no == 2 and hero_skill.can_use(g):
+			return tr("猜不到牠要出什麼嗎？點左上角的[y]眼睛[/y]發動「[y]%s[/y]」，接下來 %d 回合都能看穿牠的拳！") % [hero_skill.data.name, hero_skill.data.dur]
 		return tr("牠好像很愛出 ✊……出 ✋ 就能克制牠，成為[y]進攻方[/y]！") if g.round_no == 1 else \
 			tr("看穿對手的出拳習慣，就能一直壓制牠。手上的牌也可以當作選拳參考。")
 	if _attacking():
 		return tr("點數骰決定這回合能出幾點的牌。依序點選手牌，排成 [y]1→2[/y]、[y]2→3[/y] 或 [y]1→2→3[/y] 的升冪會觸發技能！")
 	if _defending():
-		return tr("被克制了，這回合我們是[y]防守方[/y]。別慌，可以依升冪順序出牌來[y]減傷[/y]，減傷會累加。")
+		return tr("被克制了，這回合我們是[y]防守方[/y]。別慌，可以依升冪順序出牌來[y]減傷[/y]，減傷會累加。") if g.rep.reason == "stance" else \
+			tr("出一樣的拳，但點數比較小，這回合我們是[y]防守方[/y]。別慌，可以依升冪順序出牌來[y]減傷[/y]，減傷會累加。")
 	if g.phase == "ROUND_END":
 		return tr("看看雙方各受到多少傷害。準備好就進入下一回合。")
 	return ""

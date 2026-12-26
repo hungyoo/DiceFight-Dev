@@ -305,6 +305,15 @@ fit_content = true
 scroll_active = false
 autowrap_mode = 3
 
+[node name="Tip" type="Label" parent="Lose/Box"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.831, 0, 1)
+theme_override_font_sizes/font_size = 42
+text = "試試照 1→2→3 的順序出牌，升冪能打出更高的傷害。"
+horizontal_alignment = 1
+autowrap_mode = 3
+
 [node name="Buttons" type="HBoxContainer" parent="Lose/Box"]
 layout_mode = 2
 theme_override_constants/separation = 32

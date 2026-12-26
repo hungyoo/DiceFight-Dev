@@ -74,7 +74,7 @@ const STORY_EN={
  P22:'Listen. I\'ll find a way to attack it. You back me up.',
  P23:'I have no idea what to do!',
  P24:'That\'s okay. Go with your gut. Let\'s survive this first move!',
- P25:'(First battle tutorial)',
+ P25:'Don\'t be scared. Follow my lead and throw!',
  P26:'The black mass churned violently, then scattered as if it had lost its shape, melting into the surrounding darkness. Silence returned, leaving only my ragged breathing and the faint light of the figure beside me.',
  P27:'What was that?! Thank you.',
  P28:'I don\'t know either, but at least we\'re both alive.',

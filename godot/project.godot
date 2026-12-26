@@ -1,5 +1,10 @@
-; DICE FIGHT（Godot 版）專案設定
-; 這個檔案由 Godot 讀取；一般用 Godot 的「專案 → 專案設定」修改即可
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
 
 config_version=5
 
@@ -10,6 +15,13 @@ config/description="1v1 卡牌 + 骰子 + 猜拳格鬥（Godot 改寫版）"
 config/version="0.1.0"
 run/main_scene="res://scenes/hub/hub.tscn"
 config/features=PackedStringArray("4.8")
+config/icon="res://icon.png"
+config/windows_native_icon="res://icon.ico"
+
+[autoload]
+
+GameData="*res://scripts/core/game_data.gd"
+ScreenMode="*res://scripts/window/screen_mode.gd"
 
 [display]
 
@@ -18,19 +30,16 @@ window/size/viewport_height=1440
 window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
-window/stretch/aspect="keep"
-window/handheld/orientation=0
-
-[rendering]
-
-textures/canvas_textures/default_texture_filter=1
-renderer/rendering_method="gl_compatibility"
-renderer/rendering_method.mobile="gl_compatibility"
-
-[autoload]
-
-GameData="*res://scripts/core/game_data.gd"
 
 [gui]
 
 theme/custom_font="res://art/Font/NotoSansTC_Bold.tres"
+
+[internationalization]
+
+locale/include_text_server_data=true
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

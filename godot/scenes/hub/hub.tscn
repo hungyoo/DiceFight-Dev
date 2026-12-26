@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://scenes/hub/info_page.tscn" id="page"]
 [ext_resource type="Script" path="res://scripts/audio/sound_button.gd" id="sound"]
+[ext_resource type="Script" path="res://scripts/window/screen_button.gd" id="screen"]
 [ext_resource type="Script" path="res://scripts/lang/lang_row.gd" id="lang"]
 [ext_resource type="Script" path="res://scripts/hub/hub_screen.gd" id="script"]
 [ext_resource type="Script" path="res://scripts/dev/dev_menu.gd" id="dev"]
@@ -384,6 +385,18 @@ theme_override_styles/hover = SubResource("mbtn_hover")
 theme_override_styles/pressed = SubResource("mbtn")
 alignment = 0
 script = ExtResource("sound")
+
+[node name="Screen" type="Button" parent="Settings/Panel/Box"]
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 42
+theme_override_styles/normal = SubResource("mbtn")
+theme_override_styles/hover = SubResource("mbtn_hover")
+theme_override_styles/pressed = SubResource("mbtn")
+theme_override_styles/disabled = SubResource("mbtn")
+alignment = 0
+script = ExtResource("screen")
 
 [node name="Lang" type="HBoxContainer" parent="Settings/Panel/Box"]
 layout_mode = 2
